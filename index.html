@@ -80,6 +80,13 @@ font-size:12.5px;display:flex;gap:6px;align-items:center}.bot{padding:16px 20px 
 font-size:13.5px;margin-top:6px;display:none}.faq.open p{display:block}.prose h3{font:700 15px Poppins;margin:14px 0 4px}.prose p,.prose li{color:var(--muted);font-size:14px}.prose ul{padding-left:18px}.tabs{display:flex;border-bottom:1px solid var(--line);background:var(--card)}.tabs button{flex:1;
 height:44px;font-weight:600;color:var(--muted);border-bottom:3px solid transparent}.tabs button.on{color:var(--blue);border-color:var(--blue)}.chips{display:flex;gap:8px;flex-wrap:wrap;padding:6px 16px}.chips button{background:var(--chip);padding:6px 12px;border-radius:16px;font-size:13px}.sbar{display:flex;
 align-items:center;gap:8px;margin:12px;background:var(--card);border-radius:14px;padding:0 12px;box-shadow:var(--shadow)}.sbar input{flex:1;height:46px;border:0;background:transparent;outline:0}@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+html,body{height:100%;overflow:hidden;overscroll-behavior:none}
+body{position:fixed;inset:0;width:100%}
+#app{height:100%}
+@media(min-width:700px){#app{height:min(100% - 32px,880px)}}
+.view{min-height:0}
+.content{min-height:0;overscroll-behavior:contain}
+.nav{position:relative;z-index:5;flex:none}
 </style>
 </head>
 <body>
