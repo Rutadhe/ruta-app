@@ -808,6 +808,126 @@ getSession()).data.session}catch(s){console.warn(s)}await t,a&&await be(a.user),
   window.addEventListener("pagehide", setBadge);
   setTimeout(setBadge, 1500);
 
+  /* ---------- 8. Push notifications (arifa za simu) ---------- */
+  var VAPID = "BFSsfa1kpOeooFiIFEsXefERlLYIDcGhm5FEKXfj_80Vx9jGQ1JTVbHS5pr55WaN8mX5Nv9t-wEaKhmasCcjH3U";
+  var ASK_KEY = "ruta_push_later";
+  function b64u(s) {
+    var pad = "=".repeat((4 - s.length % 4) % 4), b = (s + pad).replace(/-/g, "+").replace(/_/g, "/");
+    var r = atob(b), o = new Uint8Array(r.length), i;
+    for (i = 0; i < r.length; i++) o[i] = r.charCodeAt(i);
+    return o;
+  }
+  function canPush() {
+    return "serviceWorker" in navigator && "PushManager" in window && "Notification" in window && /^https?:/.test(location.protocol);
+  }
+  function lang() {
+    try { return (JSON.parse(localStorage.getItem("ruta_prefs_v2") || "{}").lang) === "sw" ? "sw" : "en"; } catch (e) { return "en"; }
+  }
+  async function subscribeAndSave() {
+    var s = session();
+    if (!s) return false;
+    if (s.expires_at && s.expires_at * 1000 < Date.now() + 5000) return false;
+    var reg = await navigator.serviceWorker.ready;
+    var sub = await reg.pushManager.getSubscription();
+    if (!sub) sub = await reg.pushManager.subscribe({ userVisibleOnly: true, applicationServerKey: b64u(VAPID) });
+    var j = sub.toJSON();
+    var r = await fetch(SB_URL + "/rest/v1/rpc/save_push_subscription", {
+      method: "POST",
+      headers: { apikey: SB_KEY, Authorization: "Bearer " + s.access_token, "Content-Type": "application/json" },
+      body: JSON.stringify({ p_endpoint: j.endpoint, p_p256dh: j.keys.p256dh, p_auth: j.keys.auth })
+    });
+    if (!r.ok) throw new Error("push save " + r.status);
+    return true;
+  }
+
+  var pushSaved = false, pushTries = 0, banner = null;
+  function laterOk() {
+    try { var t = +localStorage.getItem(ASK_KEY) || 0; return Date.now() - t > 3 * 864e5; } catch (e) { return true; }
+  }
+  function hideBanner() { if (banner) { banner.remove(); banner = null; } }
+  function showBanner() {
+    if (banner) return;
+    var sw = lang() === "sw", app = document.getElementById("app");
+    if (!app) return;
+    banner = document.createElement("div");
+    banner.style.cssText = "position:absolute;left:12px;right:12px;bottom:78px;z-index:40;background:var(--card);color:var(--text);" +
+      "border:1px solid var(--line);border-radius:16px;box-shadow:0 8px 28px rgba(0,0,0,.35);padding:12px 14px;display:flex;gap:10px;align-items:center";
+    banner.innerHTML =
+      '<div style="flex:1;font-size:13.5px;line-height:1.35"><b>' + (sw ? "Washa arifa" : "Turn on notifications") + "</b><br>" +
+      '<span style="color:var(--muted)">' + (sw ? "Pata ujumbe, likes na maombi hata app ikiwa imefungwa." : "Get messages, likes and requests even when the app is closed.") + "</span></div>" +
+      '<button type="button" class="btn primary sm" data-pn="on" style="flex:none">' + (sw ? "Washa" : "Turn on") + "</button>" +
+      '<button type="button" class="ib" data-pn="later" aria-label="Later" style="flex:none;width:34px;height:34px">' + XIC.replace(/width="22" height="22"/, 'width="16" height="16"') + "</button>";
+    app.appendChild(banner);
+  }
+  document.addEventListener("click", async function (e) {
+    var b = e.target.closest && e.target.closest("[data-pn]");
+    if (!b) return;
+    var a = b.getAttribute("data-pn"), sw = lang() === "sw";
+    if (a === "later") {
+      try { localStorage.setItem(ASK_KEY, String(Date.now())); } catch (er) {}
+      hideBanner();
+      return;
+    }
+    hideBanner();
+    try {
+      var perm = await Notification.requestPermission();
+      if (perm === "granted") {
+        await subscribeAndSave();
+        pushSaved = true;
+        toast(sw ? "Arifa zimewashwa ✓" : "Notifications are on ✓");
+      } else {
+        toast(sw ? "Arifa hazijaruhusiwa. Ziruhusu kwenye settings za simu." : "Notifications were not allowed. Enable them in phone settings.");
+      }
+    } catch (er) {
+      console.warn(er);
+      toast(sw ? "Imeshindikana kuwasha arifa" : "Could not turn on notifications");
+    }
+  });
+
+  /* Ukitoka (Log out) tunaondoa simu hii kwenye orodha ya arifa */
+  document.addEventListener("click", function (e) {
+    var ok = e.target.closest && e.target.closest("#cok");
+    if (!ok || !ov || ov.textContent.indexOf("log back in any time") < 0) return;
+    var s = session();
+    if (!s || !("serviceWorker" in navigator)) return;
+    navigator.serviceWorker.ready.then(function (reg) { return reg.pushManager.getSubscription(); }).then(function (sub) {
+      if (!sub) return;
+      fetch(SB_URL + "/rest/v1/rpc/remove_push_subscription", {
+        method: "POST", keepalive: true,
+        headers: { apikey: SB_KEY, Authorization: "Bearer " + s.access_token, "Content-Type": "application/json" },
+        body: JSON.stringify({ p_endpoint: sub.endpoint })
+      }).catch(function () {});
+    }).catch(function () {});
+    pushSaved = false;
+  }, true);
+
+  function pushTick() {
+    if (!canPush() || !session()) { hideBanner(); return; }
+    var perm = Notification.permission;
+    if (perm === "granted") {
+      hideBanner();
+      if (!pushSaved && pushTries < 6) {
+        pushTries++;
+        subscribeAndSave().then(function (ok) { if (ok) pushSaved = true; }).catch(function (e) { console.warn(e); });
+      }
+    } else if (perm === "default") {
+      if (onHome() && laterOk()) showBanner(); else hideBanner();
+    } else hideBanner();
+  }
+  setInterval(pushTick, 2500);
+  setTimeout(pushTick, 2000);
+
+  /* Mtumiaji akigusa arifa ya simu: fungua Messages au Notifications */
+  if ("serviceWorker" in navigator) {
+    navigator.serviceWorker.addEventListener("message", async function (e) {
+      if (!e.data || e.data.ruta !== "open") return;
+      try { if (window.rutaReload) await window.rutaReload(); } catch (er) {}
+      var t = e.data.data && e.data.data.type;
+      var btn = document.querySelector(t === "message" ? '[data-act="nav"][data-id="messages"]' : '[data-act="nav"][data-id="notifs"]');
+      if (btn) btn.click();
+    });
+  }
+
   /* ---------- 6. Mtumiaji akitoka kwenye app na kurudi: feed ichanganywe upya ---------- */
   var leftAt = 0, shuffling = false;
   function onHome() {
