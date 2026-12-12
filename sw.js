@@ -13,8 +13,9 @@ self.addEventListener('push', e => {
       icon: 'icon-192.png',
       badge: 'badge-96.png',
       tag: d.tag || undefined,
-      renotify: !!d.tag,
-      vibrate: [120, 60, 120],
+      renotify: !!d.tag && !d.silent,
+      silent: !!d.silent,
+      vibrate: d.silent ? undefined : [120, 60, 120],
       data: { type: d.type || '', actor: d.actor || '', ref: d.ref || '', nid: d.nid || '' }
     })
   ];
@@ -24,19 +25,31 @@ self.addEventListener('push', e => {
   e.waitUntil(Promise.all(jobs));
 });
 
-/* Mtumiaji akifuta (swipe) arifa bila kuisoma: irudishwe kimya hadi isomwe ndani ya app.
+/* Mtumiaji akifuta (swipe / Clear all) arifa bila kuisoma: tunaomba server itume tena kimya.
+   (Browser inaruhusu kuonyesha arifa kwa ujasiri tu inapotoka kwenye push, siyo kutoka kwenye tukio la kufuta.)
    Kufuta kwa code (app ikishaisoma) hakuamshi tukio hili. */
+const PUSH_FN = 'https://aualxilvkodkvnaenxlx.supabase.co/functions/v1/send-push';
 self.addEventListener('notificationclose', e => {
-  const n = e.notification;
-  e.waitUntil(self.registration.showNotification(n.title, {
-    body: n.body,
-    icon: n.icon || 'icon-192.png',
-    badge: n.badge || 'badge-96.png',
-    tag: n.tag || undefined,
-    data: n.data,
-    silent: true,
-    renotify: false
-  }));
+  const n = e.notification, d = n.data || {};
+  e.waitUntil((async () => {
+    try {
+      const sub = await self.registration.pushManager.getSubscription();
+      if (sub && d.nid) {
+        await fetch(PUSH_FN, {
+          method: 'POST', mode: 'no-cors', keepalive: true,
+          headers: { 'Content-Type': 'text/plain' },
+          body: JSON.stringify({ resend: { endpoint: sub.endpoint, nid: d.nid } })
+        });
+        return;
+      }
+    } catch (_) {}
+    try {
+      await self.registration.showNotification(n.title, {
+        body: n.body, icon: n.icon || 'icon-192.png', badge: n.badge || 'badge-96.png',
+        tag: n.tag || undefined, data: d, silent: true, renotify: false
+      });
+    } catch (_) {}
+  })());
 });
 
 /* Kugusa arifa = imesomwa: app inaifungua na kuiweka read */
