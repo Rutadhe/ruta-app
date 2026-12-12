@@ -280,7 +280,7 @@ n></div><div class="card">${e.map(f=>Ce(f,"req")).join("")}</div>`),t.length&&(r
 "")}</div>`:j("users","No friends found",s?"Try another name.":"Send a few friend requests!")),r}function Dt(){const e=J.trim().toLowerCase();if(!e)return(i.recent.length?`<div class="sec">Recent searches</div><div class="chips">${i.recent.map(n=>`<button data-act="recent" data-id="${p(n)}">${p(n)}<\
 /button>`).join("")}<button data-act="clrrecent" style="color:var(--danger)">Clear</button></div>`:"")+j("search","Search RUTA","Find people and posts.");const t=i.users.filter(n=>!i.blocked.includes(n.id)&&(n.name.toLowerCase().includes(e)||n.user.toLowerCase().includes(e)||n.city.toLowerCase().includes(
 e))),a=i.posts.filter(n=>{var r;return Te(n)&&((n.text||"").toLowerCase().includes(e)||(((r=w(n.uid))==null?void 0:r.name)||"").toLowerCase().includes(e))});let s="";return Fe!=="posts"&&t.length&&(s+=`<div class="sec">People</div><div class="card">${t.map(n=>Ce(n,"find")).join("")}</div>`),Fe!=="pe\
-ople"&&a.length&&(s+='<div class="sec">Posts</div>'+a.map(n=>Ae(n)).join("")),s||j("search","No results for \u201C"+p(J)+"\u201D","Check the spelling or try different words.")}window.rutaReload=async function(){await ne();x()};window.rutaCounts=function(){try{return ia()+Pt()}catch(e){return 0}};function x(){const e=m("#view"),t=m(".content",e),a=b.name+":"+(b.arg||""),s=t&&$t===a?t.scrollTop:0;try{e.innerHTML=(Be[b.name]||
+ople"&&a.length&&(s+='<div class="sec">Posts</div>'+a.map(n=>Ae(n)).join("")),s||j("search","No results for \u201C"+p(J)+"\u201D","Check the spelling or try different words.")}window.rutaReload=async function(){await ne();x()};window.rutaCounts=function(){try{return ia()}catch(e){return 0}};window.rutaState=function(){try{return{ready:!!i.me,unread:i.notifs.filter(function(n){return!n.read}).map(function(n){return{t:n.type,u:n.uid,r:n.ref}})}}catch(e){return{ready:false}}};function x(){const e=m("#view"),t=m(".content",e),a=b.name+":"+(b.arg||""),s=t&&$t===a?t.scrollTop:0;try{e.innerHTML=(Be[b.name]||
 Be.home)(b.arg)}catch(r){console.error(r),e.innerHTML=qe()}e.className="view"+(Z?" enter":""),Z=!1,fe=Oe();const n=m(".content",e);if(n&&s&&(n.scrollTop=s),$t=a,b.name==="chat"&&he(),b.name==="search"&&!J){const r=m("#sq");r&&r.focus()}}function E(e,t=""){const a=m("#ov");a.innerHTML=`<div class="bd\
 " data-act="closeSheet"></div><div class="sheet ${t}" role="dialog" aria-modal="true">${e}</div>`,a.classList.add("on");const s=m("input,textarea",a);s&&t!=="nofocus"&&setTimeout(()=>s.focus(),250)}function k(){_.post=null,_.parent=null,_.pick=null;const e=m("#ov");e.classList.remove("on"),e.innerHTML=
 ""}function Le(e,t,a,s,n){E(`<h3 style="font:700 17px Poppins;margin-bottom:6px">${e}</h3><p style="color:var(--muted);margin-bottom:16px">${t}</p><div style="display:flex;gap:8px"><button class="btn" data-act="closeSheet">${o("cancel")}</button><button class="btn ${s?"danger":"primary"}" id="cok">${a}\
@@ -803,7 +803,28 @@ getSession()).data.session}catch(s){console.warn(s)}await t,a&&await be(a.user),
       else if (navigator.clearAppBadge) navigator.clearAppBadge().catch(function () {});
     } catch (e) {}
   }
-  setInterval(setBadge, 2500);
+  /* Arifa za kwenye status bar zinafutika zenyewe ukishazisoma ndani ya app */
+  async function closeStale() {
+    try {
+      if (document.hidden || !window.rutaState || !("serviceWorker" in navigator)) return;
+      var st = window.rutaState();
+      if (!st.ready) return;
+      var reg = await navigator.serviceWorker.ready;
+      var list = await reg.getNotifications();
+      list.forEach(function (nt) {
+        var d = nt.data || {};
+        var live = st.unread.some(function (u) {
+          if (u.t !== d.type) return false;
+          if (d.type === "message") return u.u === d.actor;
+          return u.u === d.actor && String(u.r || "") === String(d.ref || "");
+        });
+        if (!live) nt.close();
+      });
+    } catch (e) {}
+  }
+  setInterval(function () { setBadge(); closeStale(); }, 2500);
+  document.addEventListener("visibilitychange", function () { if (!document.hidden) setTimeout(closeStale, 1500); });
+
   document.addEventListener("visibilitychange", setBadge);
   window.addEventListener("pagehide", setBadge);
   setTimeout(setBadge, 1500);
@@ -917,16 +938,47 @@ getSession()).data.session}catch(s){console.warn(s)}await t,a&&await be(a.user),
   setInterval(pushTick, 2500);
   setTimeout(pushTick, 2000);
 
-  /* Mtumiaji akigusa arifa ya simu: fungua Messages au Notifications */
+  /* Mtumiaji akigusa arifa ya simu: iwekwe "read", kisha fungua Messages au Notifications */
+  async function markRead(nid) {
+    var s = session();
+    if (!nid || !s) return;
+    try {
+      await fetch(SB_URL + "/rest/v1/notifications?id=eq." + encodeURIComponent(nid), {
+        method: "PATCH",
+        headers: { apikey: SB_KEY, Authorization: "Bearer " + s.access_token, "Content-Type": "application/json" },
+        body: JSON.stringify({ read: true })
+      });
+    } catch (e) {}
+  }
+  async function openFrom(nid, type) {
+    await markRead(nid);
+    try { if (window.rutaReload) await window.rutaReload(); } catch (e) {}
+    var btn = document.querySelector(type === "message" ? '[data-act="nav"][data-id="messages"]' : '[data-act="nav"][data-id="notifs"]');
+    if (btn) btn.click();
+  }
   if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.addEventListener("message", async function (e) {
+    navigator.serviceWorker.addEventListener("message", function (e) {
       if (!e.data || e.data.ruta !== "open") return;
-      try { if (window.rutaReload) await window.rutaReload(); } catch (er) {}
-      var t = e.data.data && e.data.data.type;
-      var btn = document.querySelector(t === "message" ? '[data-act="nav"][data-id="messages"]' : '[data-act="nav"][data-id="notifs"]');
-      if (btn) btn.click();
+      var d = e.data.data || {};
+      openFrom(d.nid, d.type);
     });
   }
+  /* App ilikuwa imefungwa: tuliifungua kwa ?n=<id>&t=<type> */
+  (function () {
+    var q;
+    try { q = new URLSearchParams(location.search); } catch (e) { return; }
+    var nid = q.get("n"), type = q.get("t") || "";
+    if (!nid) return;
+    try { history.replaceState(null, "", location.pathname + location.hash); } catch (e) {}
+    var tries = 0, t = setInterval(function () {
+      tries++;
+      var ready = window.rutaState && window.rutaState().ready;
+      if (ready || tries > 60) {
+        clearInterval(t);
+        if (ready) openFrom(nid, type);
+      }
+    }, 500);
+  })();
 
   /* ---------- 6. Mtumiaji akitoka kwenye app na kurudi: feed ichanganywe upya ---------- */
   var leftAt = 0, shuffling = false;
