@@ -523,18 +523,76 @@ getSession()).data.session}catch(s){console.warn(s)}await t,a&&await be(a.user),
   var XIC = '<svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>';
   var ed = null;
 
+  var EYE = '<svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>';
+  var EYEOFF = '<svg class="ic" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+
+  /* Audience ya post kutoka kwenye icon ya header: lock = me, users = friends, globe = public */
+  function audOf(pid) {
+    var art = document.querySelector('article.card[id="' + pid + '"]');
+    var svg = art && art.querySelector(".ph small svg");
+    if (!svg) return "public";
+    var h = svg.innerHTML;
+    if (h.indexOf("<rect") > -1) return "me";
+    if (h.indexOf("M17 21v-2") > -1) return "friends";
+    return "public";
+  }
+
   var ov = document.getElementById("ov");
   if (ov) {
     new MutationObserver(function () {
       var del = ov.querySelector('button[data-act="delpost"]');
       if (!del || ov.querySelector('[data-r="edit"]')) return;
+      var pid = del.getAttribute("data-id") || "";
       var b = document.createElement("button");
       b.className = "mi";
       b.setAttribute("data-r", "edit");
-      b.setAttribute("data-pid", del.getAttribute("data-id") || "");
+      b.setAttribute("data-pid", pid);
       b.innerHTML = PEN + "Edit post";
       del.parentNode.insertBefore(b, del);
+      /* Post yako mwenyewe: Hide = ifichwe public (only me), Unhide = irudi kuonekana */
+      var hide = ov.querySelector('button[data-act="hide"]');
+      if (hide) {
+        var cur = audOf(pid);
+        var v = document.createElement("button");
+        v.className = "mi";
+        v.setAttribute("data-r", "vis");
+        v.setAttribute("data-pid", pid);
+        v.setAttribute("data-aud", cur);
+        v.innerHTML = cur === "me" ? EYE + "Unhide post" : EYEOFF + "Hide post";
+        hide.parentNode.replaceChild(v, hide);
+      }
     }).observe(ov, { childList: true, subtree: true });
+  }
+
+  var PREV_KEY = "ruta_prev_aud";
+  function prevMap() { try { return JSON.parse(localStorage.getItem(PREV_KEY) || "{}"); } catch (e) { return {}; } }
+  function savePrev(m) { try { localStorage.setItem(PREV_KEY, JSON.stringify(m)); } catch (e) {} }
+  async function toggleVis(pid, cur) {
+    try {
+      var s = session();
+      if (!s) throw new Error("Please log in again");
+      if (s.expires_at && s.expires_at * 1000 < Date.now() + 5000) {
+        throw new Error("Session expired. Close the app, open it again and retry.");
+      }
+      var m = prevMap(), to;
+      if (cur === "me") { to = m[pid] === "friends" ? "friends" : "public"; delete m[pid]; }
+      else { to = "me"; m[pid] = cur; }
+      var r = await fetch(SB_URL + "/rest/v1/posts?id=eq." + encodeURIComponent(pid), {
+        method: "PATCH",
+        headers: { apikey: SB_KEY, Authorization: "Bearer " + s.access_token, "Content-Type": "application/json", Prefer: "return=representation" },
+        body: JSON.stringify({ audience: to })
+      });
+      if (!r.ok) throw new Error("Could not update (" + r.status + ")");
+      var rows = await r.json();
+      if (!rows.length) throw new Error("You can only change your own posts");
+      savePrev(m);
+      toast(to === "me" ? "Post hidden from public. Only you can see it." :
+        "Post is visible again (" + (to === "friends" ? "Friends" : "Public") + ")");
+      if (window.rutaReload) await window.rutaReload();
+    } catch (e) {
+      console.warn(e);
+      toast(e && e.message ? e.message : "Could not update post");
+    }
   }
 
   function mediaHtml() {
@@ -662,6 +720,12 @@ getSession()).data.session}catch(s){console.warn(s)}await t,a&&await be(a.user),
       var bd = ov && ov.querySelector(".bd");
       if (bd) bd.click();
       if (pid) openEdit(pid);
+      return;
+    }
+    if (a === "vis") {
+      var vbd = ov && ov.querySelector(".bd");
+      if (vbd) vbd.click();
+      toggleVis(el.getAttribute("data-pid"), el.getAttribute("data-aud"));
       return;
     }
     if (!ed) return;
