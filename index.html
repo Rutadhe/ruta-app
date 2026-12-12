@@ -433,7 +433,7 @@ getSession()).data.session}catch(s){console.warn(s)}await t,a&&await be(a.user),
   /* ---------- 3. Mpangilio wa feed ---------- */
   /* Post zote zinachanganywa random. Zenye likes/comments nyingi (trending) zina
      nafasi kubwa ya kuwa juu, lakini zinapishana na nyingine. Kila refresh = mpangilio mpya.
-     Post uliyoipost sasa hivi (dakika 5 zilizopita) inabaki juu ili uione. */
+     Hakuna post inayobaki juu: kila refresh na kila kurudi kwenye app = mpangilio mpya. */
   var FS = String(Math.random());
   var KEY = {};
   function rnd(s) {
@@ -451,10 +451,6 @@ getSession()).data.session}catch(s){console.warn(s)}await t,a&&await be(a.user),
     return KEY[id];
   }
   function cmp(p, q) {
-    var n = Date.now(), f = 3e5, a = n - p.ts < f, b = n - q.ts < f;
-    if (a && b) return q.ts - p.ts;
-    if (a) return -1;
-    if (b) return 1;
     return keyOf(q) - keyOf(p);
   }
   window.rutaCmp = cmp;
@@ -794,6 +790,31 @@ getSession()).data.session}catch(s){console.warn(s)}await t,a&&await be(a.user),
   }
   if (document.body) init();
   else document.addEventListener("DOMContentLoaded", init);
+
+  /* ---------- 6. Mtumiaji akitoka kwenye app na kurudi: feed ichanganywe upya ---------- */
+  var leftAt = 0, shuffling = false;
+  function onHome() {
+    return document.querySelector("#view .stories") &&
+      !document.querySelector("#ov.on,#mv.on,#sv.on,#rutaEdit");
+  }
+  async function reshuffle() {
+    if (shuffling || !window.rutaReload || !onHome()) return;
+    shuffling = true;
+    try {
+      FS = String(Math.random());
+      KEY = {};
+      await window.rutaReload();
+      var c = document.querySelector("#view .content");
+      if (c) c.scrollTop = 0;
+    } catch (e) { console.warn(e); }
+    shuffling = false;
+  }
+  document.addEventListener("visibilitychange", function () {
+    if (document.hidden) { leftAt = Date.now(); return; }
+    if (leftAt && Date.now() - leftAt > 2000) reshuffle();
+    leftAt = 0;
+  });
+  window.addEventListener("pageshow", function (e) { if (e.persisted) reshuffle(); });
 })();
 
 </script>
