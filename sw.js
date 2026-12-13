@@ -43,6 +43,7 @@ self.addEventListener('notificationclose', e => {
         return;
       }
     } catch (_) {}
+    if (!d.nid) return; /* arifa za admin (support) hazirudishwi */
     try {
       await self.registration.showNotification(n.title, {
         body: n.body, icon: n.icon || 'icon-192.png', badge: n.badge || 'badge-96.png',
@@ -64,7 +65,7 @@ self.addEventListener('notificationclick', e => {
         return c.focus();
       }
     }
-    const q = '?n=' + encodeURIComponent(data.nid || '') + '&t=' + encodeURIComponent(data.type || '');
+    const q = '?n=' + encodeURIComponent(data.nid || 'x') + '&t=' + encodeURIComponent(data.type || '');
     return self.clients.openWindow(self.registration.scope + q);
   })());
 });
