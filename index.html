@@ -251,7 +251,7 @@ profile">${M(i.me,52)}<div class="m"><b>${p(i.me.name)}</b><small>@${p(i.me.user
 join("")}</div><b>${o("language")}</b><div class="seg" style="margin-top:8px" role="group" aria-label="Language"><button class="${e.lang==="en"?"on":""}" data-act="lang" data-id="en">English</button><button class="${e.lang==="sw"?"on":""}" data-act="lang" data-id="sw">Kiswahili</button></div></div>
 <div class="card">${t("lock",o("privacy"),"sub","privacy")}${t("bell",o("notifPrefs"),"sub","notifs")}${t("ban",o("blocked")+(i.blocked.length?" ("+i.blocked.length+")":""),"sub","blocked")}</div>
 <div class="card">${G?t("download","Install RUTA app","install","x"):""}${t("help",o("help"),"sub","help")}${t("file",o("terms"),"sub","terms")}${t("info","About RUTA","sub","about")}</div>
-<div class="card">${t("logout",o("logout"),"logout","")}<div class="row tap" data-act="delacc" style="color:var(--danger)">${l("trash",22)}<div class="m"><b>${o("deleteAcc")}</b></div></div></div><p style="text-align:center;color:var(--muted);font-size:12px;padding:8px 0 20px">RUTA beta v2.2 (build 13 Dec) \xB7 live<\
+<div class="card">${t("logout",o("logout"),"logout","")}<div class="row tap" data-act="delacc" style="color:var(--danger)">${l("trash",22)}<div class="m"><b>${o("deleteAcc")}</b></div></div></div><p style="text-align:center;color:var(--muted);font-size:12px;padding:8px 0 20px">RUTA beta v2.3 (build 13 Dec) \xB7 live<\
 /p></div>`},sub(e){return Be["sub_"+e]?Be["sub_"+e]():qe()},sub_privacy(){const e=i.settings;return A(o("privacy"))+`<div class="content"><div class="note" style="margin:12px">${l("shield",18)}<span>Post audience is enforced by the server (row-level security): "Only me" and "Friends" posts are never\
  delivered to other people.</span></div><div class="card"><div class="row"><div class="m"><b>Default post audience</b></div><select class="sel" data-chg="priv" data-id="defAudience" aria-label="Default audience">${[["public",o("public")],["friends",o("friendsAud")],["me",o("onlyMe")]].map(([t,a])=>`\
 <option value="${t}" ${e.defAudience===t?"selected":""}>${a}</option>`).join("")}</select></div><div class="row"><div class="m"><b>Show online status</b></div><label class="sw"><input type="checkbox" data-chg="online" ${e.showOnline?"checked":""} aria-label="Show online status"><i></i></label></div>\
@@ -1146,6 +1146,11 @@ getSession()).data.session}catch(s){console.warn(s)}await t,a&&await be(a.user),
     if (a === "admdone") { setReportStatus(el.getAttribute("data-id"), el.getAttribute("data-st")); return; }
     if (a === "admreply") {
       var uid = el.getAttribute("data-uid");
+      var me = session();
+      if (me && uidOf(me) === uid) {
+        toast(lang() === "sw" ? "Huu ni ujumbe wako mwenyewe. Huwezi kujijibu." : "This is your own message. You can't reply to yourself.");
+        return;
+      }
       closeAdmin();
       var b = document.createElement("button");
       b.setAttribute("data-act", "chat");
