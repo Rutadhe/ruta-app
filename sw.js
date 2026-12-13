@@ -1,7 +1,14 @@
 /* RUTA service worker: installable + push notifications. It does not cache anything. */
 self.addEventListener('install', () => self.skipWaiting());
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
-self.addEventListener('fetch', () => {});
+/* Ukurasa (index.html) uthibitishwe kwenye server kila unapofunguliwa, ili toleo jipya lipatikane mara moja.
+   Hakuna kinachohifadhiwa (cache) hapa. */
+self.addEventListener('fetch', e => {
+  const r = e.request;
+  if (r.mode === 'navigate') {
+    e.respondWith(fetch(r, { cache: 'no-cache' }).catch(() => fetch(r)));
+  }
+});
 
 self.addEventListener('push', e => {
   let d = {};
