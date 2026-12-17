@@ -251,7 +251,7 @@ profile">${M(i.me,52)}<div class="m"><b>${p(i.me.name)}</b><small>@${p(i.me.user
 join("")}</div><b>${o("language")}</b><div class="seg" style="margin-top:8px" role="group" aria-label="Language"><button class="${e.lang==="en"?"on":""}" data-act="lang" data-id="en">English</button><button class="${e.lang==="sw"?"on":""}" data-act="lang" data-id="sw">Kiswahili</button></div></div>
 <div class="card">${t("lock",o("privacy"),"sub","privacy")}${t("bell",o("notifPrefs"),"sub","notifs")}${t("ban",o("blocked")+(i.blocked.length?" ("+i.blocked.length+")":""),"sub","blocked")}</div>
 <div class="card">${G?t("download","Install RUTA app","install","x"):""}${t("help",o("help"),"sub","help")}${t("file",o("terms"),"sub","terms")}${t("info","About RUTA","sub","about")}</div>
-<div class="card">${t("logout",o("logout"),"logout","")}<div class="row tap" data-act="delacc" style="color:var(--danger)">${l("trash",22)}<div class="m"><b>${o("deleteAcc")}</b></div></div></div><p style="text-align:center;color:var(--muted);font-size:12px;padding:8px 0 20px">RUTA beta v2.6 (build 17 Dec) \xB7 live<\
+<div class="card">${t("logout",o("logout"),"logout","")}<div class="row tap" data-act="delacc" style="color:var(--danger)">${l("trash",22)}<div class="m"><b>${o("deleteAcc")}</b></div></div></div><p style="text-align:center;color:var(--muted);font-size:12px;padding:8px 0 20px">RUTA beta v2.7 (build 17 Dec) \xB7 live<\
 /p></div>`},sub(e){return Be["sub_"+e]?Be["sub_"+e]():qe()},sub_privacy(){const e=i.settings;return A(o("privacy"))+`<div class="content"><div class="note" style="margin:12px">${l("shield",18)}<span>Post audience is enforced by the server (row-level security): "Only me" and "Friends" posts are never\
  delivered to other people.</span></div><div class="card"><div class="row"><div class="m"><b>Default post audience</b></div><select class="sel" data-chg="priv" data-id="defAudience" aria-label="Default audience">${[["public",o("public")],["friends",o("friendsAud")],["me",o("onlyMe")]].map(([t,a])=>`\
 <option value="${t}" ${e.defAudience===t?"selected":""}>${a}</option>`).join("")}</select></div><div class="row"><div class="m"><b>Show online status</b></div><label class="sw"><input type="checkbox" data-chg="online" ${e.showOnline?"checked":""} aria-label="Show online status"><i></i></label></div>\
@@ -292,8 +292,8 @@ e"?"selected":""}>\u{1F512} ${o("onlyMe")}</option></select>`}</div></div><div c
 v style="display:flex;gap:8px;margin:12px 0"><button class="btn sm" data-act="cpick" data-id="img">${l("image",16)} ${o("photo")}</button><button class="btn sm" data-act="cpick" data-id="vid">${l("video",16)} ${o("video")}</button></div><button class="btn primary" id="cgo" data-act="publish" ${g.text.
 trim()||g.img||g.vid?"":"disabled"}>${e?"Share story":o("post")}</button>`}const Nt=()=>g.img?`<div class="prev"><img src="${g.img}" alt="Selected photo preview"><button class="x" data-act="cclear" aria-label="Remove photo">${l("close",14)}</button></div>`:g.vid?`<div class="vchip">${l("video",20)}<\
 span style="flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${p(g.vid)} </span><button data-act="cclear" aria-label="Remove video">${l("close",16)}</button></div>`:"";function De(){const e=m("#cprev");e&&(e.innerHTML=Nt());const t=m("#cgo");t&&(t.disabled=!(g.text.trim()||g.img||g.
-vid))}function at(e){e==="img"?pe("image/*",t=>st(t,1e3,(a,s)=>{g.img=a,g.blob=s,g.vid=null,g.vfile=null,De()})):pe("video/*",t=>{if(t.size>50*1024*1024)return u("Video is too large (max 50 MB)");g.vid=t.name,g.vfile=t,g.img=null,g.blob=null,De()})}function pe(e,t){const a=document.createElement("in\
-put");a.type="file",a.accept=e,a.onchange=()=>{a.files[0]&&t(a.files[0])},a.click()}function st(e,t,a){if(!e.type.startsWith("image/"))return u("That file is not an image");if(e.size>25*1024*1024)return u("Image is too large (max 25 MB)");const s=new FileReader;s.onerror=()=>u("Could not read that f\
+vid))}function at(e){e==="img"?pe((window.rutaCropNext=1,"image/*"),t=>st(t,1e3,(a,s)=>{g.img=a,g.blob=s,g.vid=null,g.vfile=null,De()})):pe("video/*",t=>{if(t.size>50*1024*1024)return u("Video is too large (max 50 MB)");g.vid=t.name,g.vfile=t,g.img=null,g.blob=null,De()})}function pe(e,t){const c=window.rutaCropNext;window.rutaCropNext=0;const a=document.createElement("in\
+put");a.type="file",a.accept=e,a.onchange=()=>{a.files[0]&&(c&&window.rutaCrop?window.rutaCrop(a.files[0],t,c):t(a.files[0]))},a.click()}function st(e,t,a){if(!e.type.startsWith("image/"))return u("That file is not an image");if(e.size>25*1024*1024)return u("Image is too large (max 25 MB)");const s=new FileReader;s.onerror=()=>u("Could not read that f\
 ile"),s.onload=()=>{const n=new Image;n.onerror=()=>u("Could not open that image"),n.onload=()=>{const r=Math.min(1,t/Math.max(n.width,n.height)),f=document.createElement("canvas");f.width=Math.round(n.width*r),f.height=Math.round(n.height*r),f.getContext("2d").drawImage(n,0,0,f.width,f.height),f.toBlob(
 S=>S?a(f.toDataURL("image/jpeg",.7),S):u("Could not process that image"),"image/jpeg",.82)},n.src=s.result},s.readAsDataURL(e)}async function it(e,t){if(!d)throw new Error(z);const a=`${h}/${Date.now()}_${Tt()}.${t}`,s=await d.storage.from("media").upload(a,e,{contentType:e.type||(t==="jpg"?"image/j\
 peg":"video/mp4"),cacheControl:"31536000"});if(s.error)throw s.error;return d.storage.from("media").getPublicUrl(a).data.publicUrl}const ha=e=>(e.name.split(".").pop()||"mp4").toLowerCase().replace(/[^a-z0-9]/g,"").slice(0,5)||"mp4";async function ba(){const e=g.text.trim();if(!(e||g.img||g.vid))return;
@@ -341,7 +341,7 @@ lang(e){i.settings.lang=e,B(),ve(),x()},sub(e){T("sub",e)},faq(e,t){t.classList.
 u("Logged out"),T("welcome",null,{replace:!0,reset:!0})}))},delacc(){E(`<h3 style="font:700 17px Poppins;margin-bottom:6px;color:var(--danger)">${o("deleteAcc")}</h3><p style="color:var(--muted);margin-bottom:12px">This permanently deletes your account, posts, messages and all your data. It cannot b\
 e undone. Type <b>DELETE</b> to confirm.</p><div class="inp" style="margin-bottom:12px"><input id="delin" aria-label="Type DELETE" placeholder="DELETE" autocomplete="off"></div><div style="display:flex;gap:8px"><button class="btn" data-act="closeSheet">${o("cancel")}</button><button class="btn dange\
 r" data-act="delgo">${o("deleteAcc")}</button></div>`,"mid")},async delgo(){if((m("#delin").value||"").trim()!=="DELETE")return u("Type DELETE exactly to confirm");F(await d.rpc("delete_my_account")),He();try{await d.auth.signOut({scope:"local"})}catch{}ie.del(ct),ie.del(lt),ot(),k(),u("Your account\
- was deleted"),T("welcome",null,{replace:!0,reset:!0})},pickavatar(){pe("image/*",e=>st(e,320,H(async(t,a)=>{const s=await it(a,"jpg");F(await d.from("profiles").update({avatar_url:s}).eq("id",h)),i.me.avatar=s;const n=m("#eav");n&&(n.innerHTML=M(i.me,92)),u("Photo updated")})))},async cover(e){i.me.
+ was deleted"),T("welcome",null,{replace:!0,reset:!0})},pickavatar(){pe((window.rutaCropNext="avatar","image/*"),e=>st(e,640,H(async(t,a)=>{const s=await it(a,"jpg");F(await d.from("profiles").update({avatar_url:s}).eq("id",h)),i.me.avatar=s;const n=m("#eav");n&&(n.innerHTML=M(i.me,92)),u("Photo updated")})))},async cover(e){i.me.
 coverSeed=+e,x(),F(await d.from("profiles").update({cover_seed:+e}).eq("id",h))},attach(e){const t=b.arg;e==="img"?pe("image/*",a=>st(a,900,H(async(s,n)=>{u("Sending\u2026");const r=await it(n,"jpg");await se(t,{img:r})}))):pe("video/*",H(async a=>{if(a.size>50*1024*1024)return u("Video is too large\
  (max 50 MB)");u("Uploading video\u2026");const s=await Vt(a,n=>{n%20===0&&u("Uploading video "+n+"%")});await se(t,{vid:s})}))}},wa=Object.fromEntries(Object.entries($a).map(([e,t])=>[e,H(t)]));document.addEventListener("click",e=>{const t=e.target.closest("[data-act]");if(!t)return;const a=wa[t.dataset.
 act];a&&(e.stopPropagation(),a(t.dataset.id,t,e))});document.addEventListener("keydown",e=>{e.key==="Escape"&&(q.open?ze():v.open?Y():m("#ov").classList.contains("on")&&k()),v.open&&(e.key==="ArrowRight"&&ft(),e.key==="ArrowLeft"&&Gt()),(e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches(
@@ -1068,10 +1068,17 @@ getSession()).data.session}catch(s){console.warn(s)}await t,a&&await be(a.user),
         if (pr.ok) (await pr.json()).forEach(function (p) { names[p.id] = p; });
       }
       var posts = {};
-      var pids = rows.map(function (x) { return x.post_id; }).filter(Boolean);
-      if (pids.length) {
-        var po = await fetch(SB_URL + "/rest/v1/posts?select=id,body&id=in.(" + pids.join(",") + ")", { headers: h });
-        if (po.ok) (await po.json()).forEach(function (p) { posts[p.id] = p; });
+      var pids = rows.map(function (x) { return x.post_id; }).filter(function (v, k, a) { return v && a.indexOf(v) === k; });
+      await Promise.all(pids.map(async function (pid) {
+        try {
+          var po = await fetch(SB_URL + "/rest/v1/rpc/admin_get_post", { method: "POST", headers: Object.assign({ "Content-Type": "application/json" }, h), body: JSON.stringify({ p_id: pid }) });
+          if (po.ok) { var arr = await po.json(); if (arr && arr[0]) { posts[pid] = arr[0]; if (!(arr[0].user_id in names)) ids[arr[0].user_id] = 1; } }
+        } catch (e3) {}
+      }));
+      var more = Object.keys(ids).filter(function (k) { return !(k in names); });
+      if (more.length) {
+        var pr2 = await fetch(SB_URL + "/rest/v1/profiles?select=id,full_name,username&id=in.(" + more.join(",") + ")", { headers: h });
+        if (pr2.ok) (await pr2.json()).forEach(function (q) { names[q.id] = q; });
       }
       admData = { rows: rows, names: names, posts: posts };
       try { await loadChats(); } catch (e2) { console.warn(e2); }
@@ -1108,7 +1115,10 @@ getSession()).data.session}catch(s){console.warn(s)}await t,a&&await be(a.user),
       var target = "";
       if (admTab === "reports") {
         if (x.user_id && admData.names[x.user_id]) target = "User: " + esc(admData.names[x.user_id].full_name) + " (@" + esc(admData.names[x.user_id].username) + ")";
-        else if (x.post_id) target = "Post: " + esc(((admData.posts[x.post_id] || {}).body || "(private or deleted)").slice(0, 120));
+        else if (x.post_id) {
+          var pp = admData.posts[x.post_id];
+          target = "Post" + (pp && admData.names[pp.user_id] ? " by " + esc(admData.names[pp.user_id].full_name) : "") + ": " + esc(pp ? ((pp.body || (pp.media_type ? "(" + pp.media_type + ")" : "")) || "(empty)").slice(0, 120) : "(deleted)");
+        }
       }
       return '<div class="card pad" style="margin:10px 12px;' + (done ? "opacity:.6" : "") + '">' +
         '<div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline"><b>' + esc(who.full_name || "Unknown") +
@@ -1116,7 +1126,9 @@ getSession()).data.session}catch(s){console.warn(s)}await t,a&&await be(a.user),
         '<small style="color:var(--muted);flex:none">' + ago(new Date(x.created_at).getTime()) + (done ? " · done" : "") + "</small></div>" +
         '<div style="margin:8px 0;white-space:pre-wrap;word-break:break-word">' + esc(text) + "</div>" +
         (target ? '<div style="color:var(--muted);font-size:13px;margin-bottom:8px">' + target + "</div>" : "") +
-        '<div style="display:flex;gap:8px;flex-wrap:wrap"><button type="button" class="btn primary sm" data-r="admreply" data-uid="' + esc(x.reporter) + '" data-id="' + esc(x.id) + '">Reply</button>' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap">' + (admTab === "reports" && x.post_id && admData.posts[x.post_id] ? '<button type="button" class="btn sm" data-r="admpost" data-id="' + esc(x.post_id) + '">View post</button>' : "") +
+        (admTab === "reports" && x.user_id ? '<button type="button" class="btn sm" data-r="admprof" data-uid="' + esc(x.user_id) + '">View profile</button>' : "") +
+        '<button type="button" class="btn primary sm" data-r="admreply" data-uid="' + esc(x.reporter) + '" data-id="' + esc(x.id) + '">Reply</button>' +
         '<button type="button" class="btn sm" data-r="admdone" data-id="' + esc(x.id) + '" data-st="' + (done ? "open" : "done") + '">' + (done ? "Reopen" : "Mark done") + "</button></div></div>";
     }).join("");
   }
@@ -1180,12 +1192,35 @@ getSession()).data.session}catch(s){console.warn(s)}await t,a&&await be(a.user),
       return;
     }
     if (a === "thsend") { sendThread(); return; }
+    if (a === "admpost") { openPostView(el.getAttribute("data-id")); return; }
+    if (a === "admprof") { closeAdmin(); var nb = document.createElement("button"); nb.setAttribute("data-act", "nav"); nb.setAttribute("data-id", "profile"); nb.setAttribute("data-arg", el.getAttribute("data-uid")); nb.style.display = "none"; document.body.appendChild(nb); nb.click(); nb.remove(); return; }
+    if (a === "pvclose") { var pv = document.getElementById("rutaPostView"); if (pv) pv.remove(); return; }
+    if (a === "pvprof") { var pv2 = document.getElementById("rutaPostView"); if (pv2) pv2.remove(); closeAdmin(); var nb2 = document.createElement("button"); nb2.setAttribute("data-act", "nav"); nb2.setAttribute("data-id", "profile"); nb2.setAttribute("data-arg", el.getAttribute("data-uid")); nb2.style.display = "none"; document.body.appendChild(nb2); nb2.click(); nb2.remove(); return; }
     if (a === "qreply") { startQuote(el); return; }
     if (a === "qclear") { clearQuote(); return; }
   });
   document.addEventListener("keydown", function (e) {
     if (e.key === "Enter" && e.target && e.target.id === "th-in") { e.preventDefault(); sendThread(); }
   });
+
+  function openPostView(pid) {
+    var pp = admData && admData.posts[pid];
+    if (!pp) return;
+    var old = document.getElementById("rutaPostView"); if (old) old.remove();
+    var au = admData.names[pp.user_id] || {};
+    var media = "";
+    if (pp.media_url && pp.media_type === "image") media = '<img src="' + esc(pp.media_url) + '" alt="Post image" style="width:100%;height:auto;border-radius:12px;display:block;margin-top:10px">';
+    else if (pp.media_url && pp.media_type === "video") media = '<video src="' + esc(pp.media_url) + '" controls playsinline style="width:100%;max-height:70vh;border-radius:12px;margin-top:10px;background:#000"></video>';
+    var w = document.createElement("div");
+    w.id = "rutaPostView";
+    w.style.cssText = "position:absolute;inset:0;z-index:60;background:var(--bg);display:flex;flex-direction:column";
+    w.innerHTML = '<header class="hdr"><button type="button" class="ib" data-r="pvclose" aria-label="Back">' + BACKIC + '</button><h1 style="flex:1">Reported post</h1></header>' +
+      '<div class="content"><div class="card pad" style="margin:12px"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><b>' + esc(au.full_name || "Unknown") +
+      ' <span style="font-weight:400;color:var(--muted)">@' + esc(au.username || "?") + '</span></b><small style="color:var(--muted)">' + esc(pp.audience || "") + " · " + ago(new Date(pp.created_at).getTime()) + '</small></div>' +
+      '<div style="margin-top:10px;white-space:pre-wrap;word-break:break-word">' + esc(pp.body || "") + "</div>" + media +
+      '<div style="margin-top:12px"><button type="button" class="btn sm" data-r="pvprof" data-uid="' + esc(pp.user_id) + '">View author profile</button></div></div></div>';
+    document.getElementById("app").appendChild(w);
+  }
 
   /* ---------- 11. Reply kwenye kila ujumbe wa chat (watumiaji wote) ---------- */
   var qCtx = null;
@@ -1237,6 +1272,134 @@ getSession()).data.session}catch(s){console.warn(s)}await t,a&&await be(a.user),
     });
     if (qCtx && !document.getElementById("rutaRB")) drawQuoteBar();
   }
+  /* ---------- 12. Picha ya profile kubwa (kila mtumiaji) ---------- */
+  function decorateAvatar() {
+    var im = document.querySelector("#view .pinfo img.av");
+    if (!im || im.getAttribute("data-act")) return;
+    im.setAttribute("data-act", "viewmedia");
+    im.setAttribute("data-type", "image");
+    im.setAttribute("data-src", im.getAttribute("src"));
+    im.style.cursor = "zoom-in";
+  }
+  if (viewEl) new MutationObserver(decorateAvatar).observe(viewEl, { childList: true, subtree: true });
+
+  /* ---------- 13. Crop ya picha (post na profile) ---------- */
+  window.rutaCrop = function (file, cb, mode) {
+    if (!/^image\//.test(file.type)) { cb(file); return; }
+    var url = URL.createObjectURL(file), img = new Image();
+    img.onerror = function () { URL.revokeObjectURL(url); cb(file); };
+    img.onload = function () { build(); };
+    img.src = url;
+    function build() {
+      var W = img.naturalWidth, H = img.naturalHeight;
+      var ov = document.createElement("div");
+      ov.id = "rutaCrop";
+      ov.style.cssText = "position:absolute;inset:0;z-index:95;background:#000;display:flex;flex-direction:column;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none";
+      ov.innerHTML = '<div style="display:flex;align-items:center;justify-content:space-between;padding:12px 14px"><button type="button" data-c="cancel" style="color:#fff;font-size:16px;padding:8px 6px">Cancel</button>' +
+        '<b>' + (mode === "avatar" ? "Crop profile photo" : "Crop photo") + '</b><button type="button" data-c="done" style="background:var(--grad,#2563eb);color:#fff;border-radius:10px;padding:8px 18px;font-size:16px;font-weight:600">Done</button></div>' +
+        '<div data-c="stage" style="flex:1;min-height:0;display:flex;align-items:center;justify-content:center;padding:8px"></div>' +
+        '<div data-c="chips" style="display:flex;gap:8px;overflow-x:auto;padding:12px 12px calc(14px + env(safe-area-inset-bottom,0px))"></div>';
+      document.getElementById("app").appendChild(ov);
+      var stage = ov.querySelector('[data-c="stage"]'), chips = ov.querySelector('[data-c="chips"]');
+      var sw = stage.clientWidth - 16, sh = stage.clientHeight - 16;
+      var s = Math.min(sw / W, sh / H), dw = Math.round(W * s), dh = Math.round(H * s);
+      var wrap = document.createElement("div");
+      wrap.style.cssText = "position:relative;width:" + dw + "px;height:" + dh + "px;touch-action:none";
+      var im = document.createElement("img");
+      im.src = url; im.draggable = false;
+      im.style.cssText = "width:100%;height:100%;display:block;pointer-events:none";
+      var box = document.createElement("div");
+      box.style.cssText = "position:absolute;border:2px solid #fff;box-shadow:0 0 0 9999px rgba(0,0,0,.6);touch-action:none;cursor:move;box-sizing:border-box";
+      var hs = {};
+      ["tl", "tr", "bl", "br"].forEach(function (k) {
+        var hd = document.createElement("div");
+        hd.setAttribute("data-h", k);
+        hd.style.cssText = "position:absolute;width:44px;height:44px;touch-action:none;display:flex;align-items:" + (k[0] === "t" ? "flex-start" : "flex-end") + ";justify-content:" + (k[1] === "l" ? "flex-start" : "flex-end") + ";" +
+          (k[0] === "t" ? "top:-22px;" : "bottom:-22px;") + (k[1] === "l" ? "left:-22px;" : "right:-22px;");
+        var dot = document.createElement("div");
+        dot.style.cssText = "width:18px;height:18px;background:#fff;border-radius:4px;margin:" + (k[0] === "t" ? "14px " : "0 ") + "0 " + "0 0;pointer-events:none";
+        dot.style.margin = "13px";
+        hd.appendChild(dot); box.appendChild(hd); hs[k] = hd;
+      });
+      wrap.appendChild(im); wrap.appendChild(box); stage.appendChild(wrap);
+      var B = { x: 0, y: 0, w: dw, h: dh }, ratio = null, MIN = 48;
+      function paint() { box.style.left = B.x + "px"; box.style.top = B.y + "px"; box.style.width = B.w + "px"; box.style.height = B.h + "px"; }
+      function setRatio(r) {
+        ratio = r;
+        if (r) {
+          var w = Math.min(dw, dh * r), h = w / r;
+          B = { w: w, h: h, x: (dw - w) / 2, y: (dh - h) / 2 };
+        }
+        paint();
+      }
+      var opts = [["Free", null], ["1:1", 1], ["4:5", 0.8], ["3:4", 0.75], ["16:9", 16 / 9], ["Original", W / H]];
+      var cur = mode === "avatar" ? "1:1" : "Free";
+      function drawChips() {
+        chips.innerHTML = "";
+        opts.forEach(function (o) {
+          var b = document.createElement("button");
+          b.type = "button"; b.textContent = o[0];
+          b.style.cssText = "flex:none;padding:8px 16px;border-radius:999px;font-size:14px;font-weight:600;border:1.5px solid " + (cur === o[0] ? "#fff" : "#fff5") + ";background:" + (cur === o[0] ? "#fff" : "transparent") + ";color:" + (cur === o[0] ? "#000" : "#fff");
+          b.onclick = function () { cur = o[0]; setRatio(o[1]); drawChips(); };
+          chips.appendChild(b);
+        });
+      }
+      drawChips();
+      setRatio(mode === "avatar" ? 1 : null);
+      var drag = null;
+      function pt(e) { var r = wrap.getBoundingClientRect(); return { x: e.clientX - r.left, y: e.clientY - r.top }; }
+      ov.addEventListener("pointerdown", function (e) {
+        var hd = e.target.closest && e.target.closest("[data-h]");
+        if (hd) { drag = { t: hd.getAttribute("data-h"), ax: hd.getAttribute("data-h")[1] === "l" ? B.x + B.w : B.x, ay: hd.getAttribute("data-h")[0] === "t" ? B.y + B.h : B.y }; }
+        else if (e.target === box) { var p0 = pt(e); drag = { t: "move", ox: p0.x - B.x, oy: p0.y - B.y }; }
+        else return;
+        try { ov.setPointerCapture(e.pointerId); } catch (x) {}
+        e.preventDefault();
+      });
+      ov.addEventListener("pointermove", function (e) {
+        if (!drag) return;
+        var q = pt(e);
+        if (drag.t === "move") {
+          B.x = Math.max(0, Math.min(dw - B.w, q.x - drag.ox));
+          B.y = Math.max(0, Math.min(dh - B.h, q.y - drag.oy));
+        } else {
+          var L = drag.t[1] === "l", T = drag.t[0] === "t";
+          var rw = L ? drag.ax - q.x : q.x - drag.ax, rh = T ? drag.ay - q.y : q.y - drag.ay;
+          var mw = L ? drag.ax : dw - drag.ax, mh = T ? drag.ay : dh - drag.ay;
+          var w, h;
+          if (ratio) { w = Math.max(MIN, Math.min(rw, mw, mh * ratio)); h = w / ratio; }
+          else { w = Math.max(MIN, Math.min(rw, mw)); h = Math.max(MIN, Math.min(rh, mh)); }
+          B = { w: w, h: h, x: L ? drag.ax - w : drag.ax, y: T ? drag.ay - h : drag.ay };
+        }
+        paint();
+      });
+      function end() { drag = null; }
+      ov.addEventListener("pointerup", end);
+      ov.addEventListener("pointercancel", end);
+      function close() { ov.remove(); URL.revokeObjectURL(url); }
+      ov.addEventListener("click", function (e) {
+        var b = e.target.closest && e.target.closest("[data-c]");
+        if (!b) return;
+        var k = b.getAttribute("data-c");
+        if (k === "cancel") close();
+        if (k === "done") {
+          var sx = B.x / s, sy = B.y / s, cw = Math.max(1, Math.round(B.w / s)), ch = Math.max(1, Math.round(B.h / s));
+          sx = Math.max(0, Math.min(W - 1, sx)); sy = Math.max(0, Math.min(H - 1, sy));
+          cw = Math.min(cw, W - Math.round(sx)); ch = Math.min(ch, H - Math.round(sy));
+          var k2 = Math.min(1, 2400 / Math.max(cw, ch));
+          var cv = document.createElement("canvas");
+          cv.width = Math.round(cw * k2); cv.height = Math.round(ch * k2);
+          cv.getContext("2d").drawImage(img, Math.round(sx), Math.round(sy), cw, ch, 0, 0, cv.width, cv.height);
+          cv.toBlob(function (bl) {
+            close();
+            if (!bl) { cb(file); return; }
+            cb(new File([bl], "crop.jpg", { type: "image/jpeg" }));
+          }, "image/jpeg", 0.92);
+        }
+      });
+    }
+  };
+
   window.rutaWrap = function (t) {
     if (qCtx && qCtx.chat === chatId()) { var w = "> " + qCtx.q.replace(/\s+/g, " ").slice(0, 200) + "\n\n" + t; clearQuote(); return w; }
     return t;
