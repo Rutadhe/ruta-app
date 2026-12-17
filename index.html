@@ -88,7 +88,7 @@ body{position:fixed;inset:0;width:100%}
 .content{min-height:0;overscroll-behavior:contain}
 .nav{position:relative;z-index:5;flex:none}
 
-.pmedia img{max-height:none;height:auto;aspect-ratio:auto;object-fit:contain}.vth video{aspect-ratio:auto;height:auto;max-height:80vh;object-fit:contain}.shared img{max-height:none!important;object-fit:contain!important}html,body{position:fixed;inset:0;width:100%;overflow:hidden;overscroll-behavior:none;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}#app,#app *{touch-action:pan-x pan-y}@media(max-width:699px){#app{height:var(--vh,100%)}}.cbar{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}.cbar input{min-width:0;width:100%}.cbar .ib{flex:none}#rutaEdit textarea{height:110px}.rbtn{margin-left:10px;font-size:11.5px;opacity:.75;background:none;border:0;color:inherit;padding:0 2px;cursor:pointer}.rq{font-size:12.5px;opacity:.85;border-left:3px solid currentColor;padding:2px 8px;margin:0 0 6px;white-space:pre-wrap;border-radius:2px}
+.pmedia img{max-height:none;height:auto;aspect-ratio:auto;object-fit:contain}.vth video{aspect-ratio:auto;height:auto;max-height:80vh;object-fit:contain}.shared img{max-height:none!important;object-fit:contain!important}html,body{position:fixed;inset:0;width:100%;overflow:hidden;overscroll-behavior:none;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}#app,#app *{touch-action:pan-x pan-y}@media(max-width:699px){#app{height:var(--vh,100%)}}.cbar{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}.cbar input{min-width:0;width:100%}.cbar .ib{flex:none}#rutaEdit textarea{height:110px}#mv.avfull .mb{width:100%;height:100%}#mv.avfull .mb img{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain}.rbtn{margin-left:10px;font-size:11.5px;opacity:.75;background:none;border:0;color:inherit;padding:0 2px;cursor:pointer}.rq{font-size:12.5px;opacity:.85;border-left:3px solid currentColor;padding:2px 8px;margin:0 0 6px;white-space:pre-wrap;border-radius:2px}
 </style>
 </head>
 <body>
@@ -251,7 +251,7 @@ profile">${M(i.me,52)}<div class="m"><b>${p(i.me.name)}</b><small>@${p(i.me.user
 join("")}</div><b>${o("language")}</b><div class="seg" style="margin-top:8px" role="group" aria-label="Language"><button class="${e.lang==="en"?"on":""}" data-act="lang" data-id="en">English</button><button class="${e.lang==="sw"?"on":""}" data-act="lang" data-id="sw">Kiswahili</button></div></div>
 <div class="card">${t("lock",o("privacy"),"sub","privacy")}${t("bell",o("notifPrefs"),"sub","notifs")}${t("ban",o("blocked")+(i.blocked.length?" ("+i.blocked.length+")":""),"sub","blocked")}</div>
 <div class="card">${G?t("download","Install RUTA app","install","x"):""}${t("help",o("help"),"sub","help")}${t("file",o("terms"),"sub","terms")}${t("info","About RUTA","sub","about")}</div>
-<div class="card">${t("logout",o("logout"),"logout","")}<div class="row tap" data-act="delacc" style="color:var(--danger)">${l("trash",22)}<div class="m"><b>${o("deleteAcc")}</b></div></div></div><p style="text-align:center;color:var(--muted);font-size:12px;padding:8px 0 20px">RUTA beta v2.7 (build 17 Dec) \xB7 live<\
+<div class="card">${t("logout",o("logout"),"logout","")}<div class="row tap" data-act="delacc" style="color:var(--danger)">${l("trash",22)}<div class="m"><b>${o("deleteAcc")}</b></div></div></div><p style="text-align:center;color:var(--muted);font-size:12px;padding:8px 0 20px">RUTA beta v2.8 (build 17 Dec) \xB7 live<\
 /p></div>`},sub(e){return Be["sub_"+e]?Be["sub_"+e]():qe()},sub_privacy(){const e=i.settings;return A(o("privacy"))+`<div class="content"><div class="note" style="margin:12px">${l("shield",18)}<span>Post audience is enforced by the server (row-level security): "Only me" and "Friends" posts are never\
  delivered to other people.</span></div><div class="card"><div class="row"><div class="m"><b>Default post audience</b></div><select class="sel" data-chg="priv" data-id="defAudience" aria-label="Default audience">${[["public",o("public")],["friends",o("friendsAud")],["me",o("onlyMe")]].map(([t,a])=>`\
 <option value="${t}" ${e.defAudience===t?"selected":""}>${a}</option>`).join("")}</select></div><div class="row"><div class="m"><b>Show online status</b></div><label class="sw"><input type="checkbox" data-chg="online" ${e.showOnline?"checked":""} aria-label="Show online status"><i></i></label></div>\
@@ -1193,9 +1193,9 @@ getSession()).data.session}catch(s){console.warn(s)}await t,a&&await be(a.user),
     }
     if (a === "thsend") { sendThread(); return; }
     if (a === "admpost") { openPostView(el.getAttribute("data-id")); return; }
-    if (a === "admprof") { closeAdmin(); var nb = document.createElement("button"); nb.setAttribute("data-act", "nav"); nb.setAttribute("data-id", "profile"); nb.setAttribute("data-arg", el.getAttribute("data-uid")); nb.style.display = "none"; document.body.appendChild(nb); nb.click(); nb.remove(); return; }
+    if (a === "admprof") { closeAdmin(); var nb = document.createElement("button"); nb.setAttribute("data-act", "nav"); nb.setAttribute("data-id", "profile"); nb.setAttribute("data-arg", argFor(el.getAttribute("data-uid"))); nb.style.display = "none"; document.body.appendChild(nb); nb.click(); nb.remove(); return; }
     if (a === "pvclose") { var pv = document.getElementById("rutaPostView"); if (pv) pv.remove(); return; }
-    if (a === "pvprof") { var pv2 = document.getElementById("rutaPostView"); if (pv2) pv2.remove(); closeAdmin(); var nb2 = document.createElement("button"); nb2.setAttribute("data-act", "nav"); nb2.setAttribute("data-id", "profile"); nb2.setAttribute("data-arg", el.getAttribute("data-uid")); nb2.style.display = "none"; document.body.appendChild(nb2); nb2.click(); nb2.remove(); return; }
+    if (a === "pvprof") { var pv2 = document.getElementById("rutaPostView"); if (pv2) pv2.remove(); closeAdmin(); var nb2 = document.createElement("button"); nb2.setAttribute("data-act", "nav"); nb2.setAttribute("data-id", "profile"); nb2.setAttribute("data-arg", argFor(el.getAttribute("data-uid"))); nb2.style.display = "none"; document.body.appendChild(nb2); nb2.click(); nb2.remove(); return; }
     if (a === "qreply") { startQuote(el); return; }
     if (a === "qclear") { clearQuote(); return; }
   });
@@ -1203,6 +1203,13 @@ getSession()).data.session}catch(s){console.warn(s)}await t,a&&await be(a.user),
     if (e.key === "Enter" && e.target && e.target.id === "th-in") { e.preventDefault(); sendThread(); }
   });
 
+  function argFor(u) { var s = session(); return s && uidOf(s) === u ? "me" : u; }
+  document.addEventListener("click", function (e) {
+    var t = e.target.closest && e.target.closest('[data-act="viewmedia"]');
+    if (!t) return;
+    var full = t.classList.contains("av");
+    setTimeout(function () { var mv = document.getElementById("mv"); if (mv) mv.classList.toggle("avfull", full); }, 0);
+  }, true);
   function openPostView(pid) {
     var pp = admData && admData.posts[pid];
     if (!pp) return;
