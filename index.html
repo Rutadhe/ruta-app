@@ -88,7 +88,7 @@ body{position:fixed;inset:0;width:100%}
 .content{min-height:0;overscroll-behavior:contain}
 .nav{position:relative;z-index:5;flex:none}
 
-.pmedia img{max-height:none;height:auto;aspect-ratio:auto;object-fit:contain}.vth video{aspect-ratio:auto;height:auto;max-height:80vh;object-fit:contain}.shared img{max-height:none!important;object-fit:contain!important}html,body{position:fixed;inset:0;width:100%;overflow:hidden;overscroll-behavior:none;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}#app,#app *{touch-action:pan-x pan-y}@media(max-width:699px){#app{height:var(--vh,100%)}}.cbar{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}.cbar input{min-width:0;width:100%}.cbar .ib{flex:none}#rutaEdit textarea{height:110px}.rq{font-size:12.5px;opacity:.85;border-left:3px solid currentColor;padding:2px 8px;margin:0 0 6px;white-space:pre-wrap;border-radius:2px}
+.pmedia img{max-height:none;height:auto;aspect-ratio:auto;object-fit:contain}.vth video{aspect-ratio:auto;height:auto;max-height:80vh;object-fit:contain}.shared img{max-height:none!important;object-fit:contain!important}html,body{position:fixed;inset:0;width:100%;overflow:hidden;overscroll-behavior:none;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}#app,#app *{touch-action:pan-x pan-y}@media(max-width:699px){#app{height:var(--vh,100%)}}.cbar{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}.cbar input{min-width:0;width:100%}.cbar .ib{flex:none}#rutaEdit textarea{height:110px}.rbtn{margin-left:10px;font-size:11.5px;opacity:.75;background:none;border:0;color:inherit;padding:0 2px;cursor:pointer}.rq{font-size:12.5px;opacity:.85;border-left:3px solid currentColor;padding:2px 8px;margin:0 0 6px;white-space:pre-wrap;border-radius:2px}
 </style>
 </head>
 <body>
@@ -251,7 +251,7 @@ profile">${M(i.me,52)}<div class="m"><b>${p(i.me.name)}</b><small>@${p(i.me.user
 join("")}</div><b>${o("language")}</b><div class="seg" style="margin-top:8px" role="group" aria-label="Language"><button class="${e.lang==="en"?"on":""}" data-act="lang" data-id="en">English</button><button class="${e.lang==="sw"?"on":""}" data-act="lang" data-id="sw">Kiswahili</button></div></div>
 <div class="card">${t("lock",o("privacy"),"sub","privacy")}${t("bell",o("notifPrefs"),"sub","notifs")}${t("ban",o("blocked")+(i.blocked.length?" ("+i.blocked.length+")":""),"sub","blocked")}</div>
 <div class="card">${G?t("download","Install RUTA app","install","x"):""}${t("help",o("help"),"sub","help")}${t("file",o("terms"),"sub","terms")}${t("info","About RUTA","sub","about")}</div>
-<div class="card">${t("logout",o("logout"),"logout","")}<div class="row tap" data-act="delacc" style="color:var(--danger)">${l("trash",22)}<div class="m"><b>${o("deleteAcc")}</b></div></div></div><p style="text-align:center;color:var(--muted);font-size:12px;padding:8px 0 20px">RUTA beta v2.4 (build 17 Dec) \xB7 live<\
+<div class="card">${t("logout",o("logout"),"logout","")}<div class="row tap" data-act="delacc" style="color:var(--danger)">${l("trash",22)}<div class="m"><b>${o("deleteAcc")}</b></div></div></div><p style="text-align:center;color:var(--muted);font-size:12px;padding:8px 0 20px">RUTA beta v2.5 (build 17 Dec) \xB7 live<\
 /p></div>`},sub(e){return Be["sub_"+e]?Be["sub_"+e]():qe()},sub_privacy(){const e=i.settings;return A(o("privacy"))+`<div class="content"><div class="note" style="margin:12px">${l("shield",18)}<span>Post audience is enforced by the server (row-level security): "Only me" and "Friends" posts are never\
  delivered to other people.</span></div><div class="card"><div class="row"><div class="m"><b>Default post audience</b></div><select class="sel" data-chg="priv" data-id="defAudience" aria-label="Default audience">${[["public",o("public")],["friends",o("friendsAud")],["me",o("onlyMe")]].map(([t,a])=>`\
 <option value="${t}" ${e.defAudience===t?"selected":""}>${a}</option>`).join("")}</select></div><div class="row"><div class="m"><b>Show online status</b></div><label class="sw"><input type="checkbox" data-chg="online" ${e.showOnline?"checked":""} aria-label="Show online status"><i></i></label></div>\
@@ -365,7 +365,7 @@ updateUser({password:t});if(a.error)return u(a.error.message);k(),u("Password up
 ers: letters, numbers, dot or underscore")),!a)return;const s=await d.from("profiles").update({full_name:t("name"),username:t("user"),city:t("city"),bio:t("bio")}).eq("id",h);if(s.error){if(s.error.code==="23505")return C(e,"user","That username is already taken");throw s.error}Object.assign(i.me,{name:t(
 "name"),user:t("user"),city:t("city"),bio:t("bio")}),u("Profile updated"),Je()},async support(e){const t=e.elements.msg.value.trim();if(!t){m(".field",e).classList.add("bad");return}F(await d.from("reports").insert({reporter:h,reason:"SUPPORT: "+t.slice(0,1e3)})),e.reset(),u("Message sent to RUTA su\
 pport")},async comment(e){const t=e.elements.c.value.trim();if(!t)return;const a=O(e.dataset.id),s=await d.from("comments").insert({post_id:a.id,user_id:h,body:t,parent_id:_.parent}).select().single();if(s.error)throw s.error;a.comments.push({id:s.data.id,uid:"me",text:t,ts:Date.now(),parent:_.parent}),
-e.reset(),et(null),K(a);const n=m("#clist");n&&(n.scrollTop=9e9)},async chat(e){const t=m("#cin"),a=(t.value||"").trim();if(a){t.value="";try{await se(e.dataset.id,{text:a})}catch(s){throw t.value=a,s}}},async reply(e){const t=e.elements.r.value.trim();if(!t)return;const a=v.groups[v.gi];a!=="me"&&(await se(
+e.reset(),et(null),K(a);const n=m("#clist");n&&(n.scrollTop=9e9)},async chat(e){const t=m("#cin"),a=(t.value||"").trim();if(a){t.value="";try{await se(e.dataset.id,{text:window.rutaWrap?window.rutaWrap(a):a})}catch(s){throw t.value=a,s}}},async reply(e){const t=e.elements.r.value.trim();if(!t)return;const a=v.groups[v.gi];a!=="me"&&(await se(
 a,{text:"\u21A9\uFE0F Replied to your story: "+t}),e.reset(),e.elements.r.blur(),u("Reply sent"))}};document.addEventListener("submit",e=>{e.preventDefault();const t=e.target,a=t.dataset.form;Lt[a]&&H(Lt[a])(t)});function xa(){E(`<div class="sh-h"><b>Set a new password</b></div><form data-form="newp\
 w" novalidate>${U("np","New password","password","At least 8 characters, letters + a number","new-password",1)}<button class="btn primary" type="submit">Update password</button></form>`)}function ka(e){const t=O(e);_.post=e,_.parent=null,_.pick=null,E(`<div class="sh-h"><b id="cct">${o("comment")} (${t.
 comments.length})</b><button class="ib" data-act="closeSheet" aria-label="Close">${l("close")}</button></div><div class="clist" id="clist">${t.comments.length?mt(t):'<div class="empty" style="padding:20px">No comments yet. Be the first!</div>'}</div><div class="rbar" id="rbar"></div><form class="cfo\
@@ -1172,7 +1172,68 @@ getSession()).data.session}catch(s){console.warn(s)}await t,a&&await be(a.user),
     if (a === "thclose") { closeThread(); return; }
     if (a === "thnoquote") { thQuote = ""; var qb = document.getElementById("th-q"); if (qb) qb.remove(); return; }
     if (a === "thsend") { sendThread(); return; }
+    if (a === "qreply") { startQuote(el); return; }
+    if (a === "qclear") { clearQuote(); return; }
   });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && e.target && e.target.id === "th-in") { e.preventDefault(); sendThread(); }
+  });
+
+  /* ---------- 11. Reply kwenye kila ujumbe wa chat (watumiaji wote) ---------- */
+  var qCtx = null;
+  function chatId() { var f = document.querySelector('#view form[data-form="chat"]'); return f ? f.getAttribute("data-id") : null; }
+  function bubText(b) {
+    var c = b.cloneNode(true);
+    Array.prototype.forEach.call(c.querySelectorAll("small,.rq,.vth,.vph,video"), function (n) { n.remove(); });
+    var imgs = c.querySelectorAll("img").length;
+    Array.prototype.forEach.call(c.querySelectorAll("img"), function (n) { n.remove(); });
+    var t = (c.textContent || "").replace(/\s+/g, " ").trim();
+    if (t) return t.slice(0, 160);
+    return imgs ? "\uD83D\uDCF7 Photo" : "\uD83C\uDFAC Video";
+  }
+  function startQuote(el) {
+    var b = el.closest(".bub"), id = chatId();
+    if (!b || !id) return;
+    var mine = b.classList.contains("me");
+    var h = document.querySelector("#view .hdr b");
+    var who = mine ? (lang() === "sw" ? "Wewe" : "You") : ((h && h.textContent.trim()) || "");
+    qCtx = { chat: id, q: (who ? who + ": " : "") + bubText(b) };
+    drawQuoteBar();
+    var inp = document.getElementById("cin"); if (inp) inp.focus();
+  }
+  function clearQuote() { qCtx = null; var r = document.getElementById("rutaRB"); if (r) r.remove(); }
+  function drawQuoteBar() {
+    var old = document.getElementById("rutaRB"); if (old) old.remove();
+    var f = document.querySelector('#view form[data-form="chat"]');
+    if (!f) return;
+    if (qCtx && qCtx.chat !== f.getAttribute("data-id")) qCtx = null;
+    if (!qCtx) return;
+    var d = document.createElement("div");
+    d.id = "rutaRB";
+    d.style.cssText = "display:flex;gap:8px;align-items:center;padding:6px 12px;background:var(--card);border-top:1px solid var(--line);font-size:13px";
+    d.innerHTML = '<div style="flex:1;min-width:0;border-left:3px solid var(--blue);padding-left:8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">' +
+      '<b style="color:var(--blue)">' + (lang() === "sw" ? "Unajibu" : "Replying to") + "</b> " + esc(qCtx.q) + '</div><button type="button" class="ib" data-r="qclear" aria-label="Cancel reply" style="flex:none">\u2715</button>';
+    f.parentNode.insertBefore(d, f);
+  }
+  function decorateChat() {
+    var cb = document.getElementById("cbody");
+    if (!cb) { if (qCtx && !chatId()) qCtx = null; return; }
+    Array.prototype.forEach.call(cb.querySelectorAll(".bub"), function (b) {
+      if (b.querySelector(".rbtn")) return;
+      var s = b.querySelector("small");
+      var x = document.createElement("button");
+      x.type = "button"; x.className = "rbtn"; x.setAttribute("data-r", "qreply");
+      x.setAttribute("aria-label", "Reply");
+      x.textContent = "\u21A9 " + (lang() === "sw" ? "Jibu" : "Reply");
+      (s || b).appendChild(x);
+    });
+    if (qCtx && !document.getElementById("rutaRB")) drawQuoteBar();
+  }
+  window.rutaWrap = function (t) {
+    if (qCtx && qCtx.chat === chatId()) { var w = "> " + qCtx.q.replace(/\s+/g, " ").slice(0, 200) + "\n\n" + t; clearQuote(); return w; }
+    return t;
+  };
+  if (viewEl) new MutationObserver(decorateChat).observe(viewEl, { childList: true, subtree: true });
 
   /* ---------- 10. Mazungumzo rasmi: RUTA Support <-> mtumiaji ---------- */
   var admMsgs = [], supUid = null, thUid = null, thQuote = "", thTimer = null, thBusy = false;
@@ -1269,8 +1330,8 @@ getSession()).data.session}catch(s){console.warn(s)}await t,a&&await be(a.user),
       '<div class="content" id="th-msgs" style="padding:8px 12px"><div class="empty">Loading…</div></div>' +
       '<div style="padding:8px 10px;border-top:1px solid var(--line,#0001);background:var(--card)">' +
       (thQuote ? '<div id="th-q" style="display:flex;gap:8px;align-items:flex-start;border-left:3px solid var(--blue);background:var(--bg);padding:6px 8px;margin-bottom:8px;border-radius:6px;font-size:13px"><div style="flex:1;word-break:break-word;max-height:70px;overflow:auto"><b>Replying to</b><br>' + esc(thQuote) + '</div><button type="button" class="ib" data-r="thnoquote" aria-label="Remove quote">\u2715</button></div>' : "") +
-      '<div style="display:flex;gap:8px;align-items:flex-end"><textarea id="th-in" rows="2" maxlength="1500" placeholder="Write a reply as RUTA Support…" style="flex:1;resize:none;border-radius:14px;padding:9px 12px;border:1px solid #0002;font:inherit;font-size:16px"></textarea>' +
-      '<button type="button" class="btn primary" data-r="thsend">Send</button></div></div>';
+      '<div style="display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center"><input id="th-in" type="text" maxlength="1500" autocomplete="off" placeholder="Write a reply as RUTA Support\u2026" style="width:100%;min-width:0;height:48px;border-radius:14px;padding:0 14px;border:1px solid #8884;background:var(--bg);color:var(--text);font:inherit;font-size:16px;box-sizing:border-box">' +
+      '<button type="button" class="btn primary" data-r="thsend" style="width:auto;min-width:76px;height:48px;padding:0 18px;flex:none">Send</button></div></div>';
     document.getElementById("app").appendChild(w);
     await refreshThread(true);
     thTimer = setInterval(function () { if (document.getElementById("rutaThread")) refreshThread(false); }, 6000);
