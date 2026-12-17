@@ -251,7 +251,7 @@ profile">${M(i.me,52)}<div class="m"><b>${p(i.me.name)}</b><small>@${p(i.me.user
 join("")}</div><b>${o("language")}</b><div class="seg" style="margin-top:8px" role="group" aria-label="Language"><button class="${e.lang==="en"?"on":""}" data-act="lang" data-id="en">English</button><button class="${e.lang==="sw"?"on":""}" data-act="lang" data-id="sw">Kiswahili</button></div></div>
 <div class="card">${t("lock",o("privacy"),"sub","privacy")}${t("bell",o("notifPrefs"),"sub","notifs")}${t("ban",o("blocked")+(i.blocked.length?" ("+i.blocked.length+")":""),"sub","blocked")}</div>
 <div class="card">${G?t("download","Install RUTA app","install","x"):""}${t("help",o("help"),"sub","help")}${t("file",o("terms"),"sub","terms")}${t("info","About RUTA","sub","about")}</div>
-<div class="card">${t("logout",o("logout"),"logout","")}<div class="row tap" data-act="delacc" style="color:var(--danger)">${l("trash",22)}<div class="m"><b>${o("deleteAcc")}</b></div></div></div><p style="text-align:center;color:var(--muted);font-size:12px;padding:8px 0 20px">RUTA beta v2.8 (build 17 Dec) \xB7 live<\
+<div class="card">${t("logout",o("logout"),"logout","")}<div class="row tap" data-act="delacc" style="color:var(--danger)">${l("trash",22)}<div class="m"><b>${o("deleteAcc")}</b></div></div></div><p style="text-align:center;color:var(--muted);font-size:12px;padding:8px 0 20px">RUTA beta v2.9 (build 17 Dec) \xB7 live<\
 /p></div>`},sub(e){return Be["sub_"+e]?Be["sub_"+e]():qe()},sub_privacy(){const e=i.settings;return A(o("privacy"))+`<div class="content"><div class="note" style="margin:12px">${l("shield",18)}<span>Post audience is enforced by the server (row-level security): "Only me" and "Friends" posts are never\
  delivered to other people.</span></div><div class="card"><div class="row"><div class="m"><b>Default post audience</b></div><select class="sel" data-chg="priv" data-id="defAudience" aria-label="Default audience">${[["public",o("public")],["friends",o("friendsAud")],["me",o("onlyMe")]].map(([t,a])=>`\
 <option value="${t}" ${e.defAudience===t?"selected":""}>${a}</option>`).join("")}</select></div><div class="row"><div class="m"><b>Show online status</b></div><label class="sw"><input type="checkbox" data-chg="online" ${e.showOnline?"checked":""} aria-label="Show online status"><i></i></label></div>\
@@ -1022,11 +1022,47 @@ getSession()).data.session}catch(s){console.warn(s)}await t,a&&await be(a.user),
     var c = document.createElement("div");
     c.className = "card";
     c.innerHTML = '<div class="row tap" data-r="admin" role="button" tabindex="0"><span style="color:var(--blue)">' + SHIELD +
-      '</span><div class="m"><b>Admin: Support &amp; Reports</b></div>' + CHEV + "</div>";
+      '</span><div class="m"><b>Admin: Support &amp; Reports</b><small id="rutaAdmSub" style="display:none"></small></div><span class="cnt" id="rutaAdmCnt" style="display:none;margin-right:6px"></span>' + CHEV + "</div>";
     last.parentNode.insertBefore(c, last);
+    paintAdminBadge();
+    refreshAdminCount();
   }
   if (viewEl) new MutationObserver(injectAdmin).observe(viewEl, { childList: true, subtree: true });
 
+  var admCnt = null;
+  function paintAdminBadge() {
+    var cn = document.getElementById("rutaAdmCnt"), sb = document.getElementById("rutaAdmSub");
+    if (!cn || !sb) return;
+    var tot = admCnt ? admCnt.s + admCnt.r + admCnt.c : 0;
+    cn.style.display = tot ? "" : "none";
+    cn.textContent = tot > 99 ? "99+" : String(tot);
+    if (admCnt && tot) {
+      var parts = [];
+      if (admCnt.s) parts.push(admCnt.s + " support");
+      if (admCnt.r) parts.push(admCnt.r + (admCnt.r === 1 ? " report" : " reports"));
+      if (admCnt.c) parts.push(admCnt.c + (admCnt.c === 1 ? " new chat" : " new chats"));
+      sb.textContent = parts.join(" \u00B7 ");
+      sb.style.display = "";
+    } else { sb.style.display = "none"; }
+  }
+  var admCntBusy = false;
+  async function refreshAdminCount() {
+    if (adminState !== true || admCntBusy) return;
+    var s = session(); if (!s) return;
+    admCntBusy = true;
+    try {
+      var r = await fetch(SB_URL + "/rest/v1/reports?select=reason,status&limit=1000", { headers: authHdr(s) });
+      if (!r.ok) throw new Error("x");
+      var rows = await r.json(), sc = 0, rc = 0;
+      rows.forEach(function (x) { if (x.status === "done") return; if (String(x.reason).indexOf("SUPPORT:") === 0) sc++; else rc++; });
+      var cc = admCnt ? admCnt.c : 0;
+      try { await loadChats(); cc = chatUnread(); } catch (e2) {}
+      admCnt = { s: sc, r: rc, c: cc };
+      paintAdminBadge();
+    } catch (e) {}
+    admCntBusy = false;
+  }
+  setInterval(function () { if (!document.hidden) refreshAdminCount(); }, 30000);
   function ago(ts) {
     var m = Math.floor((Date.now() - ts) / 6e4);
     if (m < 1) return "now";
@@ -1095,6 +1131,7 @@ getSession()).data.session}catch(s){console.warn(s)}await t,a&&await be(a.user),
     var isSup = function (x) { return String(x.reason).indexOf("SUPPORT:") === 0; };
     var sup = admData.rows.filter(isSup), rep = admData.rows.filter(function (x) { return !isSup(x); });
     var openN = function (a) { return a.filter(function (x) { return x.status !== "done"; }).length; };
+    admCnt = { s: openN(sup), r: openN(rep), c: chatUnread() };
     tabs.innerHTML =
       '<button type="button" class="' + (admTab === "support" ? "on" : "") + '" data-r="admtab" data-t="support">Support (' + openN(sup) + ")</button>" +
       '<button type="button" class="' + (admTab === "reports" ? "on" : "") + '" data-r="admtab" data-t="reports">Reports (' + openN(rep) + ")</button>" +
@@ -1431,6 +1468,7 @@ getSession()).data.session}catch(s){console.warn(s)}await t,a&&await be(a.user),
     var j = await supCall({ action: "list" });
     supUid = j.support;
     admMsgs = j.messages.slice().reverse();
+    if (!admData) return;
     var need = {};
     admMsgs.forEach(function (m) { var o = m.sender === supUid ? m.recipient : m.sender; if (!(o in admData.names)) need[o] = 1; });
     var ids = Object.keys(need);
