@@ -88,7 +88,7 @@ body{position:fixed;inset:0;width:100%}
 .content{min-height:0;overscroll-behavior:contain}
 .nav{position:relative;z-index:5;flex:none}
 
-.pmedia img{max-height:none;height:auto;aspect-ratio:auto;object-fit:contain}.vth video{aspect-ratio:auto;height:auto;max-height:80vh;object-fit:contain}.shared img{max-height:none!important;object-fit:contain!important}html,body{position:fixed;inset:0;width:100%;overflow:hidden;overscroll-behavior:none;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}#app,#app *{touch-action:pan-x pan-y}@media(max-width:699px){#app{height:var(--vh,100%)}}.cbar{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}.cbar input{min-width:0;width:100%}.cbar .ib{flex:none}#rutaEdit textarea{height:110px}#mv.avfull .mb{width:100%;height:100%}#mv.avfull .mb img{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain}.rbtn{margin-left:10px;font-size:11.5px;opacity:.75;background:none;border:0;color:inherit;padding:0 2px;cursor:pointer}.rq{font-size:12.5px;opacity:.85;border-left:3px solid currentColor;padding:2px 8px;margin:0 0 6px;white-space:pre-wrap;border-radius:2px}
+.pmedia img{max-height:none;height:auto;aspect-ratio:auto;object-fit:contain}.vth video{aspect-ratio:auto;height:auto;max-height:80vh;object-fit:contain}.shared img{max-height:none!important;object-fit:contain!important}html,body{position:fixed;inset:0;width:100%;overflow:hidden;overscroll-behavior:none;touch-action:pan-x pan-y;-webkit-text-size-adjust:100%;text-size-adjust:100%}#app,#app *{touch-action:pan-x pan-y}@media(max-width:699px){#app{height:var(--vh,100%)}}.cbar{padding-bottom:calc(8px + env(safe-area-inset-bottom,0px))}.cbar input{min-width:0;width:100%}.cbar .ib{flex:none}#rutaEdit textarea{height:110px}#mv.avfull .mb{width:100%;height:100%}#mv.avfull .mb img{width:100%;height:100%;max-width:none;max-height:none;object-fit:contain}.cbar.hastext .mic{display:none}.cbar:not(.hastext) .send{display:none}.vn{display:flex;align-items:center;gap:8px;min-width:190px;padding:2px 0 4px}.vp{width:34px;height:34px;border-radius:50%;background:#ffffff40;display:grid;place-items:center;flex:none;font-size:12px;color:inherit}.vb{flex:1;height:4px;border-radius:2px;background:#ffffff4d;position:relative;overflow:hidden}.vb i{display:block;height:100%;background:currentColor;width:0}.bub.them .vp{background:#00000014}.bub.them .vb{background:#0000001f}.vn span{font-size:12px;opacity:.85;min-width:32px}.rbtn{margin-left:10px;font-size:11.5px;opacity:.75;background:none;border:0;color:inherit;padding:0 2px;cursor:pointer}.rq{font-size:12.5px;opacity:.85;border-left:3px solid currentColor;padding:2px 8px;margin:0 0 6px;white-space:pre-wrap;border-radius:2px}
 </style>
 </head>
 <body>
@@ -157,7 +157,7 @@ $=>R[$.id]=$);const D=s.find(c=>c.id===e);if(!D){i.me=null;return}i.me=bt(D),i.s
 friends.push($):c.addressee===e?i.requests.push($):i.sent.push($)}),i.following=r.map(c=>c.following),i.blocked=f.filter(c=>c.blocker===e).map(c=>c.blocked),i.posts=S.map(c=>({id:c.id,uid:de(c.user_id),text:c.body||"",aud:c.audience,ts:+new Date(c.created_at),likes:(c.likes||[]).length,liked:(c.likes||
 []).some($=>$.user_id===e),comments:(c.comments||[]).sort(($,I)=>new Date($.created_at)-new Date(I.created_at)).map($=>({id:$.id,uid:de($.user_id),text:$.body,ts:+new Date($.created_at),parent:$.parent_id||null})),img:re(c,"image"),vid:re(c,"video"),sharedFrom:c.shared_from&&R[c.shared_from]?{uid:de(
 R[c.shared_from].user_id),text:R[c.shared_from].body||"",img:re(R[c.shared_from],"image")}:null})),i.stories={me:[]},L.forEach(c=>{const $=de(c.user_id);(i.stories[$]=i.stories[$]||[]).push({id:c.id,type:c.media_type==="image"?"img":c.media_type,data:c.media_url,caption:c.caption||"",ts:+new Date(c.
-created_at),exp:+new Date(c.expires_at),seed:qt(c.id)%8})}),i.convs={},i.unread={},y.slice().reverse().forEach(c=>{const $=c.sender===e,I=$?c.recipient:c.sender;(i.convs[I]=i.convs[I]||[]).push({id:c.id,from:$?"me":I,text:c.body||"",img:re(c,"image"),vid:re(c,"video"),ts:+new Date(c.created_at),st:$?
+created_at),exp:+new Date(c.expires_at),seed:qt(c.id)%8})}),i.convs={},i.unread={},y.slice().reverse().forEach(c=>{const $=c.sender===e,I=$?c.recipient:c.sender;(i.convs[I]=i.convs[I]||[]).push({id:c.id,from:$?"me":I,text:c.body||"",img:re(c,"image"),vid:re(c,"video"),aud:re(c,"audio"),ts:+new Date(c.created_at),st:$?
 c.read_at?"read":"delivered":null}),!$&&!c.read_at&&(i.unread[I]=(i.unread[I]||0)+1)}),i.notifs=P.map(c=>({id:c.id,type:c.type,uid:c.actor_id,ref:c.ref,ts:+new Date(c.created_at),read:c.read}))}const Ye=new Set;async function na(e){if(!Ye.has(e)){Ye.add(e);try{const t=await d.rpc("profile_stats",{uid:dt(
 e)});t.error||(i.stats[e]=t.data,b.name==="profile"&&b.arg===e&&x())}finally{Ye.delete(e)}}}async function W(e,t){const a=await e();if(a&&a.error)throw a.error;i.stats={},await ne(),x(),t&&u(t)}async function Rt(e){i.unread[e]>0&&(i.unread[e]=0,i.notifs.forEach(t=>{t.type==="message"&&t.uid===e&&(t.
 read=!0)}),await d.from("messages").update({read_at:new Date().toISOString()}).eq("sender",e).eq("recipient",h).is("read_at",null),await d.from("notifications").update({read:!0}).eq("user_id",h).eq("type","message").eq("actor_id",e))}let Ue=[],te=null,jt=null,gt=null;const Ut={};function ue(){clearTimeout(
@@ -221,7 +221,7 @@ n data-act="create" data-id="img">${l("image",20)} ${o("photo")}</button><button
 s empty","Add friends or create your first post."))}return ke(null,!0)+`<div class="content">${e}<div style="height:12px"></div></div>`+Se()},friends(){const e=i.requests.map(w).filter(Boolean),t=i.users.filter(s=>!i.friends.includes(s.id)&&!i.requests.includes(s.id)&&!i.blocked.includes(s.id)),a=i.
 friends.map(w).filter(Boolean);return ke(o("friends"))+`<div class="content"><div class="sbar">${l("search",18)}<input id="fq" data-in="fq" placeholder="Search people\u2026" aria-label="Search people" value="${p(pt)}"></div><div id="flist">${Bt(e,t,a)}</div></div>`+Se()},messages(){const e=Object.keys(
 i.convs).filter(t=>w(t)&&!i.blocked.includes(t)&&i.convs[t].length).sort((t,a)=>xt(a)-xt(t));return ke(o("messages"))+`<div class="content">${e.length?`<div class="card">${e.map(t=>{const a=w(t),s=i.convs[t].slice(-1)[0],n=i.unread[t]||0;return`<div class="row tap ${n?"unread":""}" data-act="chat" d\
-ata-id="${t}">${M(a,50,a.online&&i.settings.showOnline)}<div class="m"><b>${p(a.name)}</b><small style="${n?"color:var(--text);font-weight:600":""}">${s.from==="me"?"You: ":""}${p(window.rutaS(s.text)||(s.img?"\u{1F4F7} Photo":"\u{1F3AC} Video"))}</small></div><div style="text-align:right"><small style="color:var\
+ata-id="${t}">${M(a,50,a.online&&i.settings.showOnline)}<div class="m"><b>${p(a.name)}</b><small style="${n?"color:var(--text);font-weight:600":""}">${s.from==="me"?"You: ":""}${p(s.aud?"\u{1F3A4} Voice message":window.rutaS(s.text)||(s.img?"\u{1F4F7} Photo":"\u{1F3AC} Video"))}</small></div><div style="text-align:right"><small style="color:var\
 (--muted)">${Q(s.ts)}</small>${n?`<div class="cnt" style="margin-top:4px">${n}</div>`:""}</div></div>`}).join("")}</div>`:j("message",o("noMsgs"),"Start a chat with a friend.")}<div style="padding:12px"><button class="btn primary" data-act="newchat">${l("plus",18)} New message</button></div></div>`+
 Se()},chat(e){const t=w(e);return t?(Rt(e),`<header class="hdr"><button class="ib" data-act="back" aria-label="Back">${l("back")}</button><div class="chh" data-act="nav" data-id="profile" data-arg="${e}">${M(t,38,t.online&&i.settings.showOnline)}<div><b>${p(t.name)}</b><br><small>${t.online&&i.settings.
 showOnline?"Online":"Last seen "+t.seen}</small></div></div><span style="width:40px"></span></header>${ut()}<div class="demo-note">${l("shield",14)} Live chat \xB7 delivered in real time</div><div class="content chat" id="cbody" aria-live="polite"></div><form class="cbar" data-form="chat" data-id="${e}\
@@ -251,7 +251,7 @@ profile">${M(i.me,52)}<div class="m"><b>${p(i.me.name)}</b><small>@${p(i.me.user
 join("")}</div><b>${o("language")}</b><div class="seg" style="margin-top:8px" role="group" aria-label="Language"><button class="${e.lang==="en"?"on":""}" data-act="lang" data-id="en">English</button><button class="${e.lang==="sw"?"on":""}" data-act="lang" data-id="sw">Kiswahili</button></div></div>
 <div class="card">${t("lock",o("privacy"),"sub","privacy")}${t("bell",o("notifPrefs"),"sub","notifs")}${t("ban",o("blocked")+(i.blocked.length?" ("+i.blocked.length+")":""),"sub","blocked")}</div>
 <div class="card">${G?t("download","Install RUTA app","install","x"):""}${t("help",o("help"),"sub","help")}${t("file",o("terms"),"sub","terms")}${t("info","About RUTA","sub","about")}</div>
-<div class="card">${t("logout",o("logout"),"logout","")}<div class="row tap" data-act="delacc" style="color:var(--danger)">${l("trash",22)}<div class="m"><b>${o("deleteAcc")}</b></div></div></div><p style="text-align:center;color:var(--muted);font-size:12px;padding:8px 0 20px">RUTA beta v2.9 (build 17 Dec) \xB7 live<\
+<div class="card">${t("logout",o("logout"),"logout","")}<div class="row tap" data-act="delacc" style="color:var(--danger)">${l("trash",22)}<div class="m"><b>${o("deleteAcc")}</b></div></div></div><p style="text-align:center;color:var(--muted);font-size:12px;padding:8px 0 20px">RUTA beta v3.0 (build 17 Dec) \xB7 live<\
 /p></div>`},sub(e){return Be["sub_"+e]?Be["sub_"+e]():qe()},sub_privacy(){const e=i.settings;return A(o("privacy"))+`<div class="content"><div class="note" style="margin:12px">${l("shield",18)}<span>Post audience is enforced by the server (row-level security): "Only me" and "Friends" posts are never\
  delivered to other people.</span></div><div class="card"><div class="row"><div class="m"><b>Default post audience</b></div><select class="sel" data-chg="priv" data-id="defAudience" aria-label="Default audience">${[["public",o("public")],["friends",o("friendsAud")],["me",o("onlyMe")]].map(([t,a])=>`\
 <option value="${t}" ${e.defAudience===t?"selected":""}>${a}</option>`).join("")}</select></div><div class="row"><div class="m"><b>Show online status</b></div><label class="sw"><input type="checkbox" data-chg="online" ${e.showOnline?"checked":""} aria-label="Show online status"><i></i></label></div>\
@@ -386,7 +386,7 @@ gi]).length-1,ae())}function Y(){if(!v.open)return;v.open=!1,clearInterval(v.tim
 "close")Y();else if(a==="next")ft();else if(a==="prev")Gt();else if(a==="add")Y(),Ot("story");else if(a==="react"){const s=document.createElement("div");s.className="flt",s.textContent=t.dataset.e,s.style.left=30+Math.random()*40+"%",m("#sv").appendChild(s),setTimeout(()=>s.remove(),1200);const n=v.
 groups[v.gi];H(()=>se(n,{text:"Reacted "+t.dataset.e+" to your story"}))(),u("Reaction sent")}});let Kt;m("#sv").addEventListener("pointerdown",e=>{e.target.closest(".szone")&&(Kt=setTimeout(()=>v.hold=!0,180))});["pointerup","pointercancel"].forEach(e=>m("#sv").addEventListener(e,()=>{clearTimeout(
 Kt),m("#sv input[name=r]:focus")||(v.hold=!1)}));function he(){const e=b.arg,t=m("#cbody");if(!t)return;const a=i.convs[e]||[];t.innerHTML=(a.length?"":'<div class="empty" style="padding:30px">Say hi \u{1F44B}</div>')+a.map(s=>{const n=s.from==="me",r=n?s.st==="read"?`<span class="rd">${l("check",12)}${l(
-"check",12)}</span>`:`${l("check",12)}${l("check",12)}`:"";return`<div class="bub ${n?"me":"them"}">${s.img?`<img src="${p(s.img)}" alt="Sent image" data-act="viewmedia" data-type="image" data-src="${p(s.img)}">`:""}${s.vid?It(s.vid):""}${s.text?window.rutaQ(s.text,p):""}<small>${Q(s.ts)} ${r}</small></div>`}).join(
+"check",12)}</span>`:`${l("check",12)}${l("check",12)}`:"";return`<div class="bub ${n?"me":"them"}">${s.img?`<img src="${p(s.img)}" alt="Sent image" data-act="viewmedia" data-type="image" data-src="${p(s.img)}">`:""}${s.vid?It(s.vid):""}${s.aud?`<div class="vn" data-src="${p(s.aud)}" data-dur="${parseInt(s.text)||0}"><button type="button" class="vp" data-r="vnplay" aria-label="Play">\u25B6</button><div class="vb"><i></i></div><span>${(()=>{const q=parseInt(s.text)||0;return Math.floor(q/60)+":"+("0"+q%60).slice(-2)})()}</span></div>`:""}${s.text&&!s.aud?window.rutaQ(s.text,p):""}<small>${Q(s.ts)} ${r}</small></div>`}).join(
 "")+(ca(e)?'<div class="typing" aria-label="Typing"><i></i><i></i><i></i></div>':""),t.scrollTop=t.scrollHeight}async function se(e,t){if(!d)throw new Error(z);const a={sender:h,recipient:dt(e),body:t.text||"",media_url:t.img||t.vid||null,media_type:t.img?"image":t.vid?"video":null},s=await d.from("\
 messages").insert(a).select().single();if(s.error)throw s.error;(i.convs[e]=i.convs[e]||[]).push({id:s.data.id,from:"me",text:a.body,img:t.img||null,vid:t.vid||null,ts:+new Date(s.data.created_at),st:"delivered"}),b.name==="chat"&&b.arg===e&&he()}let ee=!1,Qt=!1;async function be(e){if(ee||i.me&&h===
 e.id)return;ee=!0,h=e.id;try{await ne()}catch(a){console.error(a),ee=!1,h=null,u("Could not load your data. Check your connection and try again.");return}if(!i.me){ee=!1,h=null,u("Your profile could not be found. Please contact support.");try{await d.auth.signOut()}catch{}return}Ie=!0,ra(),ve(),oe=[],
@@ -951,6 +951,7 @@ getSession()).data.session}catch(s){console.warn(s)}await t,a&&await be(a.user),
     } catch (e) {}
   }
   async function openFrom(nid, type) {
+    if (type === "call") return;
     if (type === "support") {
       for (var k = 0; k < 20 && adminState === null; k++) await new Promise(function (r) { setTimeout(r, 300); });
       if (adminState === true) openAdmin();
@@ -1316,6 +1317,458 @@ getSession()).data.session}catch(s){console.warn(s)}await t,a&&await be(a.user),
     });
     if (qCtx && !document.getElementById("rutaRB")) drawQuoteBar();
   }
+  /* ---------- 14. Emoji picker, voice notes, simu za sauti/video ---------- */
+  var CC = "AC AD AE AF AG AI AL AM AO AR AS AT AU AW AX AZ BA BB BD BE BF BG BH BI BJ BL BM BN BO BQ BR BS BT BW BY BZ CA CC CD CF CG CH CI CK CL CM CN CO CR CU CV CW CX CY CZ DE DJ DK DM DO DZ EC EE EG EH ER ES ET EU FI FJ FK FM FO FR GA GB GD GE GF GG GH GI GL GM GN GP GQ GR GT GU GW GY HK HN HR HT HU ID IE IL IM IN IO IQ IR IS IT JE JM JO JP KE KG KH KI KM KN KP KR KW KY KZ LA LB LC LI LK LR LS LT LU LV LY MA MC MD ME MF MG MH MK ML MM MN MO MP MQ MR MS MT MU MV MW MX MY MZ NA NC NE NF NG NI NL NO NP NR NU NZ OM PA PE PF PG PH PK PL PM PN PR PS PT PW PY QA RE RO RS RU RW SA SB SC SD SE SG SH SI SK SL SM SN SO SR SS ST SV SX SY SZ TC TD TG TH TJ TK TL TM TN TO TR TT TV TW TZ UA UG US UY UZ VA VC VE VG VI VN VU WF WS XK YE YT ZA ZM ZW";
+  var EMO_CATS = null;
+  function buildEmoji() {
+    if (EMO_CATS) return EMO_CATS;
+    var ok;
+    try { var re = new RegExp("^\\p{Emoji_Presentation}$", "u"); ok = function (c) { return re.test(String.fromCodePoint(c)); }; }
+    catch (e) { ok = function (c) { return c >= 0x1F300; }; }
+    function rg(list) {
+      var out = [];
+      list.forEach(function (r) { for (var c = r[0]; c <= r[1]; c++) if (ok(c)) out.push(String.fromCodePoint(c)); });
+      return out;
+    }
+    function ex(s) { return s.split(" "); }
+    var flags = CC.split(" ").map(function (c) { return String.fromCodePoint(0x1F1E6 + c.charCodeAt(0) - 65, 0x1F1E6 + c.charCodeAt(1) - 65); });
+    EMO_CATS = [
+      { i: "\uD83D\uDE00", n: "Smileys", l: rg([[0x1F600, 0x1F64F], [0x1F910, 0x1F92F], [0x1F970, 0x1F976], [0x1F978, 0x1F97A], [0x1F9D0, 0x1F9D0], [0x1F47B, 0x1F47F], [0x1F480, 0x1F480], [0x1F4A9, 0x1F4A9], [0x1F4A4, 0x1F4A4], [0x1F4A5, 0x1F4AB]]).concat(ex("\u263A\uFE0F \u2639\uFE0F \u2763\uFE0F \u2764\uFE0F")) },
+      { i: "\uD83D\uDC4B", n: "People", l: rg([[0x1F440, 0x1F450], [0x1F466, 0x1F478], [0x1F481, 0x1F487], [0x1F4AA, 0x1F4AA], [0x1F595, 0x1F596], [0x1F918, 0x1F91F], [0x1F930, 0x1F939], [0x1F9B0, 0x1F9B9], [0x1F9D1, 0x1F9DF], [0x1F6B6, 0x1F6B6], [0x1F483, 0x1F483], [0x1F3C3, 0x1F3C4], [0x1F6C0, 0x1F6C0]]).concat(ex("\u270C\uFE0F \u261D\uFE0F \u270D\uFE0F \u270B \u270A \u270B")) },
+      { i: "\uD83D\uDC36", n: "Animals", l: rg([[0x1F400, 0x1F43E], [0x1F980, 0x1F9AF], [0x1F300, 0x1F344], [0x1F490, 0x1F490], [0x1F4AE, 0x1F4AE], [0x1F54A, 0x1F54A]]).concat(ex("\u2600\uFE0F \u2601\uFE0F \u26A1 \u2744\uFE0F \u2603\uFE0F \u26C4 \u2614 \u2B50 \u2728 \u2618\uFE0F \uD83D\uDC3F\uFE0F")) },
+      { i: "\uD83C\uDF54", n: "Food", l: rg([[0x1F345, 0x1F37F], [0x1F950, 0x1F96F], [0x1F9C0, 0x1F9CB], [0x1F95A, 0x1F95F], [0x1F37D, 0x1F37D]]) },
+      { i: "\u26BD", n: "Activity", l: rg([[0x1F380, 0x1F3CA], [0x1F3CF, 0x1F3D3], [0x1F3F8, 0x1F3F9], [0x1F93A, 0x1F94F], [0x1F9E7, 0x1F9FF], [0x1F3A0, 0x1F3CA]]).concat(ex("\u26BD \u26BE \u26F3 \u26F8\uFE0F \u2660\uFE0F \u2665\uFE0F \u2666\uFE0F \u2663\uFE0F \u265F\uFE0F")) },
+      { i: "\uD83D\uDE97", n: "Travel", l: rg([[0x1F30D, 0x1F30F], [0x1F3D4, 0x1F3F0], [0x1F680, 0x1F6C5], [0x1F6F0, 0x1F6FC], [0x1F5FA, 0x1F5FF], [0x1F301, 0x1F301]]).concat(ex("\u2708\uFE0F \u26F5 \u26FA \u26EA \u26F2 \u2693 \u26F0\uFE0F")) },
+      { i: "\uD83D\uDCA1", n: "Objects", l: rg([[0x1F4A1, 0x1F4A1], [0x1F4B0, 0x1F4FF], [0x1F507, 0x1F53D], [0x1F50A, 0x1F52E], [0x1F9EF, 0x1F9F6], [0x1FA70, 0x1FA7A], [0x1FA80, 0x1FA82], [0x1FA90, 0x1FA95], [0x1F3A4, 0x1F3AF]]).concat(ex("\u260E\uFE0F \u231A \u23F0 \u2709\uFE0F \u270F\uFE0F \u2702\uFE0F \u2696\uFE0F \u2699\uFE0F")) },
+      { i: "\u2764\uFE0F", n: "Symbols", l: ex("\u2764\uFE0F \uD83E\uDDE1 \uD83D\uDC9B \uD83D\uDC9A \uD83D\uDC99 \uD83D\uDC9C \uD83E\uDD0E \uD83D\uDDA4 \uD83E\uDD0D \uD83D\uDC94 \u2763\uFE0F").concat(rg([[0x1F493, 0x1F49F], [0x1F4A2, 0x1F4A2], [0x1F4AC, 0x1F4AF], [0x1F500, 0x1F506], [0x1F7E0, 0x1F7EB], [0x1F518, 0x1F53D], [0x1F170, 0x1F171], [0x1F191, 0x1F19A]])).concat(ex("\u2705 \u274C \u274E \u2753 \u2757 \u2795 \u2796 \u2797 \u2714\uFE0F \u2716\uFE0F \u2B55 \u2139\uFE0F \u00A9\uFE0F \u00AE\uFE0F \u2122\uFE0F \u267B\uFE0F \u26A0\uFE0F \u26D4 \u267E\uFE0F")) },
+      { i: "\uD83C\uDFC1", n: "Flags", l: ["\uD83C\uDFC1", "\uD83D\uDEA9", "\uD83C\uDF8C", "\uD83C\uDFF4", "\uD83C\uDFF3\uFE0F"].concat(flags) }
+    ];
+    EMO_CATS.forEach(function (c) { var seen = {}; c.l = c.l.filter(function (e) { if (!e || seen[e]) return false; seen[e] = 1; return true; }); });
+    return EMO_CATS;
+  }
+  function recentEmoji() { try { return JSON.parse(localStorage.getItem("ruta_recent_emoji") || "[]"); } catch (e) { return []; } }
+  function pushRecent(e) { try { var r = recentEmoji().filter(function (x) { return x !== e; }); r.unshift(e); localStorage.setItem("ruta_recent_emoji", JSON.stringify(r.slice(0, 32))); } catch (x) {} }
+  var emoCat = 0;
+  function drawEmoji() {
+    var pn = document.getElementById("rutaEmo");
+    if (!pn) return;
+    var cats = buildEmoji(), rec = recentEmoji();
+    var tabs = [{ i: "\uD83D\uDD52", l: rec }].concat(cats);
+    if (emoCat >= tabs.length || (emoCat === 0 && !rec.length)) emoCat = rec.length ? 0 : 1;
+    pn.innerHTML = '<div style="display:flex;gap:2px;padding:4px 6px;border-bottom:1px solid var(--line);overflow-x:auto">' +
+      tabs.map(function (t, k) { return '<button type="button" data-r="emocat" data-k="' + k + '" style="flex:none;font-size:22px;padding:4px 9px;border-radius:10px;' + (k === emoCat ? "background:var(--chip,#0001)" : "") + '">' + t.i + "</button>"; }).join("") + "</div>" +
+      '<div style="height:210px;overflow-y:auto;padding:6px;display:grid;grid-template-columns:repeat(8,1fr);gap:2px;align-content:start">' +
+      (tabs[emoCat].l.length ? tabs[emoCat].l.map(function (e) { return '<button type="button" data-r="emoput" data-e="' + e + '" style="font-size:26px;line-height:1.25;padding:2px 0">' + e + "</button>"; }).join("") : '<div class="empty" style="grid-column:1/-1">No recent emoji</div>') + "</div>";
+  }
+  function toggleEmoji() {
+    var f = document.querySelector('#view form[data-form="chat"]');
+    if (!f) return;
+    var ex = document.getElementById("rutaEmo");
+    if (ex) { ex.remove(); return; }
+    var pn = document.createElement("div");
+    pn.id = "rutaEmo";
+    pn.style.cssText = "background:var(--card);border-top:1px solid var(--line);flex:none";
+    f.parentNode.insertBefore(pn, f);
+    drawEmoji();
+    var cb = document.getElementById("cbody"); if (cb) cb.scrollTop = cb.scrollHeight;
+  }
+  function putEmoji(e) {
+    var inp = document.getElementById("cin");
+    if (!inp) return;
+    var a = inp.selectionStart == null ? inp.value.length : inp.selectionStart, b = inp.selectionEnd == null ? a : inp.selectionEnd;
+    inp.value = inp.value.slice(0, a) + e + inp.value.slice(b);
+    var pos = a + e.length;
+    try { inp.setSelectionRange(pos, pos); } catch (x) {}
+    inp.dispatchEvent(new Event("input", { bubbles: true }));
+    pushRecent(e);
+  }
+  function syncMic() {
+    var f = document.querySelector('#view form[data-form="chat"]');
+    var inp = document.getElementById("cin");
+    if (f && inp) f.classList.toggle("hastext", !!inp.value.trim());
+  }
+  document.addEventListener("input", function (e) { if (e.target && e.target.id === "cin") syncMic(); });
+  document.addEventListener("focusin", function (e) { if (e.target && e.target.id === "cin") { var p = document.getElementById("rutaEmo"); if (p) p.remove(); } });
+
+  var ICO_EMO = '<svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>';
+  var ICO_MIC = '<svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10v1a7 7 0 0 0 14 0v-1"/><line x1="12" y1="18" x2="12" y2="22"/></svg>';
+  var ICO_PHONE = '<svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>';
+  var ICO_VID = '<svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>';
+  var ICO_SEND = '<svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>';
+  var ICO_TRASH = '<svg class="ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>';
+
+  function peerId() { return chatId(); }
+  function decorateChat2() {
+    var f = document.querySelector('#view form[data-form="chat"]');
+    if (!f) return;
+    var inp = document.getElementById("cin");
+    if (inp && !f.querySelector('[data-r="emo"]')) {
+      var eb = document.createElement("button");
+      eb.type = "button"; eb.className = "ib"; eb.setAttribute("data-r", "emo"); eb.setAttribute("aria-label", "Emoji"); eb.innerHTML = ICO_EMO;
+      inp.parentNode.insertBefore(eb, inp);
+    }
+    if (inp && !f.querySelector('[data-r="mic"]')) {
+      var mb = document.createElement("button");
+      mb.type = "button"; mb.className = "ib mic"; mb.setAttribute("data-r", "mic"); mb.setAttribute("aria-label", "Voice message"); mb.innerHTML = ICO_MIC;
+      inp.parentNode.insertBefore(mb, inp.nextSibling);
+    }
+    syncMic();
+    var hdr = document.querySelector("#view .hdr");
+    if (hdr && !hdr.querySelector('[data-r="call"]')) {
+      var sp = hdr.querySelector('span[style*="width:40px"]');
+      var box = document.createElement("div");
+      box.style.cssText = "display:flex;gap:2px;flex:none";
+      box.innerHTML = '<button type="button" class="ib" data-r="call" data-k="audio" aria-label="Voice call">' + ICO_PHONE + '</button><button type="button" class="ib" data-r="call" data-k="video" aria-label="Video call">' + ICO_VID + "</button>";
+      if (sp) sp.replaceWith(box); else hdr.appendChild(box);
+    }
+  }
+  if (viewEl) new MutationObserver(decorateChat2).observe(viewEl, { childList: true, subtree: true });
+
+  /* ----- Voice notes ----- */
+  var rec = null;
+  function fmtT(s) { s = Math.max(0, Math.round(s)); return Math.floor(s / 60) + ":" + ("0" + (s % 60)).slice(-2); }
+  async function startRec() {
+    var f = document.querySelector('#view form[data-form="chat"]');
+    if (!f || rec) return;
+    if (!navigator.mediaDevices || !window.MediaRecorder) { toast(lang() === "sw" ? "Simu hii haiwezi kurekodi sauti" : "Voice recording is not supported on this device"); return; }
+    var stream;
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: true }); }
+    catch (e) { toast(lang() === "sw" ? "Ruhusu microphone ili kurekodi" : "Allow microphone access to record"); return; }
+    var mime = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/ogg;codecs=opus"].filter(function (m) { return MediaRecorder.isTypeSupported(m); })[0] || "";
+    var mr;
+    try { mr = mime ? new MediaRecorder(stream, { mimeType: mime }) : new MediaRecorder(stream); } catch (e) { stream.getTracks().forEach(function (t) { t.stop(); }); toast("Could not start recording"); return; }
+    var chunks = [];
+    mr.ondataavailable = function (e) { if (e.data && e.data.size) chunks.push(e.data); };
+    rec = { mr: mr, stream: stream, chunks: chunks, t0: Date.now(), peer: f.getAttribute("data-id"), mime: mr.mimeType || mime || "audio/webm" };
+    mr.start(250);
+    f.style.display = "none";
+    var bar = document.createElement("div");
+    bar.id = "rutaRec";
+    bar.style.cssText = "display:flex;align-items:center;gap:10px;padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--line);flex:none";
+    bar.innerHTML = '<button type="button" class="ib" data-r="reccancel" aria-label="Cancel" style="color:var(--danger,#e11d48)">' + ICO_TRASH + '</button>' +
+      '<div style="flex:1;display:flex;align-items:center;gap:10px;font-weight:600"><i style="width:10px;height:10px;border-radius:50%;background:#e11d48;animation:enter .8s infinite alternate"></i><span id="rutaRecT">0:00</span><small style="color:var(--muted);font-weight:400">' + (lang() === "sw" ? "Inarekodi…" : "Recording…") + '</small></div>' +
+      '<button type="button" class="ib send" data-r="recsend" aria-label="Send voice message" style="background:var(--grad);color:#fff">' + ICO_SEND + "</button>";
+    f.parentNode.insertBefore(bar, f);
+    rec.timer = setInterval(function () {
+      var sec = (Date.now() - rec.t0) / 1000, t = document.getElementById("rutaRecT");
+      if (t) t.textContent = fmtT(sec);
+      if (sec >= 300) finishRec(true);
+    }, 300);
+  }
+  function endRecUI() {
+    if (!rec) return;
+    clearInterval(rec.timer);
+    try { rec.stream.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+    var bar = document.getElementById("rutaRec"); if (bar) bar.remove();
+    var f = document.querySelector('#view form[data-form="chat"]'); if (f) f.style.display = "";
+  }
+  function finishRec(send) {
+    if (!rec) return;
+    var r = rec; rec = null;
+    var dur = (Date.now() - r.t0) / 1000;
+    r.mr.onstop = function () {
+      if (send && dur >= 1 && r.chunks.length) uploadVoice(new Blob(r.chunks, { type: r.mime }), r.peer, dur);
+      else if (send && dur < 1) toast(lang() === "sw" ? "Shikilia muda kidogo zaidi" : "Recording too short");
+    };
+    rec = r; endRecUI(); rec = null;
+    try { if (r.mr.state !== "inactive") r.mr.stop(); else r.mr.onstop(); } catch (e) {}
+  }
+  async function uploadVoice(blob, peer, dur) {
+    var s = session();
+    if (!s) return;
+    try {
+      toast(lang() === "sw" ? "Inatuma…" : "Sending…");
+      var ext = /mp4/.test(blob.type) ? "m4a" : /ogg/.test(blob.type) ? "ogg" : "webm";
+      var path = uidOf(s) + "/" + Date.now() + "_vn" + Math.random().toString(36).slice(2, 8) + "." + ext;
+      var up = await fetch(SB_URL + "/storage/v1/object/media/" + path, { method: "POST", headers: Object.assign({ "Content-Type": blob.type || "audio/webm", "cache-control": "31536000" }, authHdr(s)), body: blob });
+      if (!up.ok) throw new Error("Upload failed (" + up.status + ")");
+      var url = SB_URL + "/storage/v1/object/public/media/" + path;
+      var ins = await fetch(SB_URL + "/rest/v1/messages", { method: "POST", headers: Object.assign({ "Content-Type": "application/json", Prefer: "return=minimal" }, authHdr(s)), body: JSON.stringify({ sender: uidOf(s), recipient: peer, body: String(Math.round(dur)), media_url: url, media_type: "audio" }) });
+      if (!ins.ok) throw new Error("Could not send (" + ins.status + ")");
+      setTimeout(function () { if (window.rutaReload) window.rutaReload(); }, 900);
+    } catch (e) { toast(e && e.message ? e.message : "Could not send"); }
+  }
+
+  /* ----- Kicheza voice note ----- */
+  var vn = null;
+  function vnPaint() {
+    if (!vn) return;
+    var el = null;
+    Array.prototype.forEach.call(document.querySelectorAll(".vn"), function (n) { if (n.getAttribute("data-src") === vn.src) el = n; });
+    if (!el) return;
+    var d = vn.a.duration && isFinite(vn.a.duration) ? vn.a.duration : (+el.getAttribute("data-dur") || 0);
+    var i = el.querySelector(".vb i"), t = el.querySelector("span"), b = el.querySelector(".vp");
+    if (i) i.style.width = (d ? Math.min(100, vn.a.currentTime / d * 100) : 0) + "%";
+    if (t) t.textContent = fmtT(vn.a.paused && !vn.a.currentTime ? d : vn.a.currentTime);
+    if (b) b.textContent = vn.a.paused ? "\u25B6" : "\u275A\u275A";
+  }
+  function vnToggle(el) {
+    var src = el.getAttribute("data-src");
+    if (vn && vn.src === src) { if (vn.a.paused) vn.a.play().catch(function () {}); else vn.a.pause(); vnPaint(); return; }
+    if (vn) { vn.a.pause(); }
+    var a = new Audio(src);
+    vn = { a: a, src: src };
+    a.addEventListener("timeupdate", vnPaint);
+    a.addEventListener("pause", vnPaint);
+    a.addEventListener("play", vnPaint);
+    a.addEventListener("ended", function () { a.currentTime = 0; vnPaint(); });
+    a.play().catch(function () { toast("Could not play"); });
+  }
+
+  /* ----- Simu za sauti na video (WebRTC, signaling kupitia Supabase Realtime) ----- */
+  var ICE = [{ urls: ["stun:stun.l.google.com:19302", "stun:stun1.l.google.com:19302"] },
+    { urls: ["turn:openrelay.metered.ca:80", "turn:openrelay.metered.ca:443", "turn:openrelay.metered.ca:443?transport=tcp"], username: "openrelayproject", credential: "openrelayproject" }];
+  var rtc = null, inbox = null, inboxUid = null, outCh = {}, call = null, ended = {}, me = null;
+  function rtClient() {
+    if (rtc) return rtc;
+    if (!window.supabase || !window.supabase.createClient) return null;
+    rtc = window.supabase.createClient(SB_URL, SB_KEY, { auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: "ruta-rt" } });
+    return rtc;
+  }
+  function ensureInbox() {
+    var s = session();
+    if (!s) { if (inbox) { try { inbox.unsubscribe(); } catch (e) {} inbox = null; inboxUid = null; } return; }
+    var u = uidOf(s);
+    if (inbox && inboxUid === u) return;
+    var c = rtClient();
+    if (!c) return;
+    if (inbox) { try { inbox.unsubscribe(); } catch (e) {} }
+    inboxUid = u;
+    inbox = c.channel("rc:" + u, { config: { broadcast: { self: false } } }).on("broadcast", { event: "sig" }, function (m) { try { onSig(m.payload || {}); } catch (e) { console.warn(e); } }).subscribe();
+  }
+  setInterval(ensureInbox, 2500);
+  setTimeout(ensureInbox, 1500);
+  function sendSig(to, payload) {
+    var c = rtClient();
+    if (!c) return;
+    var ch = outCh[to];
+    if (!ch) { ch = c.channel("rc:" + to, { config: { broadcast: { self: false } } }); outCh[to] = ch; ch.subscribe(); }
+    payload.from = inboxUid;
+    try { ch.send({ type: "broadcast", event: "sig", payload: payload }); } catch (e) {}
+  }
+  async function myProfile() {
+    if (me) return me;
+    var s = session();
+    try {
+      var r = await fetch(SB_URL + "/rest/v1/profiles?select=full_name,avatar_url&id=eq." + uidOf(s), { headers: authHdr(s) });
+      var j = await r.json();
+      me = j[0] || { full_name: "RUTA user" };
+    } catch (e) { me = { full_name: "RUTA user" }; }
+    return me;
+  }
+
+  var ringCtx = null, ringTimer = null;
+  function ringStart() {
+    ringStop();
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      ringCtx = new AC();
+      if (ringCtx.resume) ringCtx.resume();
+      var beep = function () {
+        if (!ringCtx) return;
+        var o = ringCtx.createOscillator(), g = ringCtx.createGain();
+        o.frequency.value = 440; g.gain.value = 0.15;
+        o.connect(g); g.connect(ringCtx.destination);
+        o.start(); o.stop(ringCtx.currentTime + 0.6);
+        if (navigator.vibrate) navigator.vibrate([400, 200, 400]);
+      };
+      beep(); ringTimer = setInterval(beep, 2000);
+    } catch (e) {}
+  }
+  function ringStop() {
+    clearInterval(ringTimer); ringTimer = null;
+    if (ringCtx) { try { ringCtx.close(); } catch (e) {} ringCtx = null; }
+    if (navigator.vibrate) navigator.vibrate(0);
+  }
+
+  function callUI() {
+    var w = document.getElementById("rutaCall");
+    if (!call) { if (w) w.remove(); return; }
+    var video = call.kind === "video";
+    if (!w) {
+      w = document.createElement("div");
+      w.id = "rutaCall";
+      w.style.cssText = "position:absolute;inset:0;z-index:120;background:linear-gradient(160deg,#0b1220,#16294d);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:calc(40px + env(safe-area-inset-top,0px)) 20px calc(36px + env(safe-area-inset-bottom,0px))";
+      document.getElementById("app").appendChild(w);
+    }
+    var av = call.avatar ? '<img src="' + esc(call.avatar) + '" alt="" style="width:120px;height:120px;border-radius:50%;object-fit:cover">' :
+      '<div style="width:120px;height:120px;border-radius:50%;background:#ffffff22;display:grid;place-items:center;font-size:44px;font-weight:700">' + esc((call.name || "?").trim().charAt(0).toUpperCase()) + "</div>";
+    var incoming = call.dir === "in" && call.state === "ringing";
+    var btn = function (act, bg, ico, label, on) {
+      return '<div style="text-align:center"><button type="button" data-r="' + act + '" style="width:64px;height:64px;border-radius:50%;background:' + bg + ';color:#fff;display:grid;place-items:center;margin:0 auto;opacity:' + (on === false ? ".55" : "1") + '">' + ico + '</button><small style="display:block;margin-top:6px;opacity:.8">' + label + "</small></div>";
+    };
+    var hang = '<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor" style="transform:rotate(135deg)"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>';
+    var acc = '<svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>';
+    var micI = call.muted ? "\uD83D\uDD07" : "\uD83C\uDF99\uFE0F", camI = call.camOff ? "\uD83D\uDEAB" : "\uD83D\uDCF7";
+    var controls = incoming ? btn("callno", "#e11d48", hang, lang() === "sw" ? "Kataa" : "Decline") + btn("callyes", "#16a34a", acc, lang() === "sw" ? "Pokea" : "Accept")
+      : btn("callmute", call.muted ? "#ffffff55" : "#ffffff22", '<span style="font-size:26px">' + micI + "</span>", call.muted ? "Unmute" : "Mute") +
+        (video ? btn("callcam", call.camOff ? "#ffffff55" : "#ffffff22", '<span style="font-size:26px">' + camI + "</span>", call.camOff ? "Camera on" : "Camera off") : "") +
+        btn("callend", "#e11d48", hang, lang() === "sw" ? "Maliza" : "End");
+    var status = call.state === "connected" ? '<span id="rutaCallT">' + fmtT((Date.now() - call.t0) / 1000) + "</span>" :
+      call.dir === "out" ? (call.state === "connecting" ? "Connecting\u2026" : (lang() === "sw" ? "Inapiga\u2026" : "Calling\u2026")) :
+      call.state === "ringing" ? (video ? (lang() === "sw" ? "Simu ya video" : "Incoming video call") : (lang() === "sw" ? "Simu ya sauti" : "Incoming voice call")) : "Connecting\u2026";
+    var keepVideo = w.querySelector("#cRemote"), keepLocal = w.querySelector("#cLocal");
+    w.innerHTML = '<div style="position:absolute;inset:0;overflow:hidden"><video id="cRemote" autoplay playsinline style="width:100%;height:100%;object-fit:cover;' + (video && call.state === "connected" ? "" : "display:none") + '"></video></div>' +
+      '<div style="position:relative;text-align:center;' + (video && call.state === "connected" ? "text-shadow:0 1px 6px #000a" : "") + '">' + (video && call.state === "connected" ? "" : '<div style="margin-bottom:18px">' + av + "</div>") +
+      '<div style="font-size:24px;font-weight:700">' + esc(call.name || "") + '</div><div style="margin-top:6px;opacity:.85;font-size:16px">' + status + "</div></div>" +
+      (video && call.local ? '<video id="cLocal" autoplay playsinline muted style="position:absolute;right:14px;top:calc(14px + env(safe-area-inset-top,0px));width:96px;height:136px;object-fit:cover;border-radius:12px;background:#000;transform:scaleX(-1);z-index:2;' + (call.state === "ringing" ? "display:none" : "") + '"></video>' : "") +
+      '<div style="position:relative;display:flex;gap:28px;justify-content:center;align-items:flex-start">' + controls + "</div>";
+    var rv = w.querySelector("#cRemote"), lv = w.querySelector("#cLocal");
+    if (rv && call.remote) { rv.srcObject = call.remote; rv.play && rv.play().catch(function () {}); }
+    if (lv && call.local) { lv.srcObject = call.local; lv.play && lv.play().catch(function () {}); }
+    if (!video && call.remote) {
+      var au = document.getElementById("cAudio");
+      if (!au) { au = document.createElement("audio"); au.id = "cAudio"; au.autoplay = true; w.appendChild(au); }
+      au.srcObject = call.remote; au.play && au.play().catch(function () {});
+    }
+  }
+  setInterval(function () {
+    if (call && call.state === "connected") { var t = document.getElementById("rutaCallT"); if (t) t.textContent = fmtT((Date.now() - call.t0) / 1000); }
+  }, 1000);
+
+  function newPC() {
+    var pc = new RTCPeerConnection({ iceServers: ICE });
+    call.pc = pc;
+    call.remote = new MediaStream();
+    call.local.getTracks().forEach(function (t) { pc.addTrack(t, call.local); });
+    pc.ontrack = function (e) { e.streams[0] && e.streams[0].getTracks().forEach(function (t) { if (call && call.remote && !call.remote.getTracks().some(function (x) { return x.id === t.id; })) call.remote.addTrack(t); }); callUI(); };
+    pc.onicecandidate = function (e) { if (e.candidate && call) sendSig(call.peer, { t: "ice", id: call.id, c: e.candidate }); };
+    pc.onconnectionstatechange = function () {
+      if (!call || call.pc !== pc) return;
+      var st = pc.connectionState;
+      if (st === "connected" && call.state !== "connected") { call.state = "connected"; call.t0 = Date.now(); clearTimeout(call.to); clearInterval(call.inv); callUI(); }
+      if (st === "failed" || st === "closed") endCall("failed", true);
+      if (st === "disconnected") { clearTimeout(call.dc); call.dc = setTimeout(function () { if (call && call.pc === pc && pc.connectionState !== "connected") endCall("failed", true); }, 9000); }
+    };
+    return pc;
+  }
+  async function getMedia(kind) {
+    return navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true }, video: kind === "video" ? { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } } : false });
+  }
+  async function startCall(peer, kind, name, avatar) {
+    if (call) { toast(lang() === "sw" ? "Tayari uko kwenye simu" : "You are already in a call"); return; }
+    var s = session();
+    if (!s || !window.RTCPeerConnection || !navigator.mediaDevices || !rtClient()) { toast(lang() === "sw" ? "Simu hazipatikani kwenye kifaa hiki" : "Calls are not supported on this device"); return; }
+    ensureInbox();
+    var local;
+    try { local = await getMedia(kind); } catch (e) { toast(lang() === "sw" ? "Ruhusu microphone" + (kind === "video" ? " na camera" : "") : "Allow microphone" + (kind === "video" ? " and camera" : "") + " access"); return; }
+    var id = Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    call = { id: id, peer: peer, name: name, avatar: avatar, kind: kind, dir: "out", state: "calling", local: local, pend: [], t0: 0 };
+    callUI();
+    var mp = await myProfile();
+    var inv = function () { if (call && call.id === id && call.state === "calling") sendSig(peer, { t: "invite", id: id, kind: kind, name: mp.full_name, avatar: mp.avatar_url || "" }); };
+    setTimeout(inv, 600);
+    call.inv = setInterval(inv, 3000);
+    call.to = setTimeout(function () { if (call && call.id === id && call.state === "calling") endCall("noanswer", true); }, 45000);
+    try { fetch(SB_URL + "/functions/v1/call-ring", { method: "POST", headers: Object.assign({ "Content-Type": "application/json" }, authHdr(s)), body: JSON.stringify({ to: peer, kind: kind }) }).catch(function () {}); } catch (e) {}
+  }
+  async function acceptCall() {
+    if (!call || call.dir !== "in" || call.state !== "ringing") return;
+    ringStop();
+    try { call.local = await getMedia(call.kind); } catch (e) { toast(lang() === "sw" ? "Ruhusu microphone" : "Allow microphone access"); sendSig(call.peer, { t: "reject", id: call.id }); endCall("local", false); return; }
+    call.state = "connecting";
+    newPC();
+    callUI();
+    sendSig(call.peer, { t: "accept", id: call.id });
+    clearTimeout(call.to);
+    call.to = setTimeout(function () { if (call && call.state === "connecting") endCall("failed", true); }, 30000);
+  }
+  async function flushIce() {
+    if (!call || !call.pc || !call.pc.remoteDescription) return;
+    var q = call.pend; call.pend = [];
+    for (var i = 0; i < q.length; i++) { try { await call.pc.addIceCandidate(q[i]); } catch (e) {} }
+  }
+  async function onSig(p) {
+    if (!p || !p.t || !p.from) return;
+    if (p.t === "invite") {
+      if (ended[p.id]) return;
+      if (call) { if (call.id === p.id) { call.lastInv = Date.now(); return; } sendSig(p.from, { t: "busy", id: p.id }); return; }
+      if (!window.RTCPeerConnection || !navigator.mediaDevices) { sendSig(p.from, { t: "reject", id: p.id }); return; }
+      call = { id: p.id, peer: p.from, name: p.name || "RUTA user", avatar: p.avatar || "", kind: p.kind === "video" ? "video" : "audio", dir: "in", state: "ringing", pend: [], t0: 0, lastInv: Date.now() };
+      callUI(); ringStart();
+      call.to = setTimeout(function () { if (call && call.id === p.id && call.state === "ringing") endCall("missed", false); }, 50000);
+      call.watch = setInterval(function () { if (call && call.id === p.id && call.state === "ringing" && Date.now() - call.lastInv > 8000) endCall("missed", false); }, 2000);
+      return;
+    }
+    if (!call || call.id !== p.id || call.peer !== p.from) return;
+    if (p.t === "invite") { call.lastInv = Date.now(); return; }
+    if (p.t === "accept" && call.dir === "out" && call.state === "calling") {
+      call.state = "connecting"; clearInterval(call.inv); clearTimeout(call.to);
+      call.to = setTimeout(function () { if (call && call.state === "connecting") endCall("failed", true); }, 30000);
+      callUI();
+      var pc = newPC();
+      var off = await pc.createOffer();
+      await pc.setLocalDescription(off);
+      sendSig(call.peer, { t: "offer", id: call.id, sdp: { type: off.type, sdp: off.sdp } });
+    } else if (p.t === "offer" && call.dir === "in" && call.pc) {
+      await call.pc.setRemoteDescription(p.sdp);
+      await flushIce();
+      var ans = await call.pc.createAnswer();
+      await call.pc.setLocalDescription(ans);
+      sendSig(call.peer, { t: "answer", id: call.id, sdp: { type: ans.type, sdp: ans.sdp } });
+    } else if (p.t === "answer" && call.dir === "out" && call.pc) {
+      await call.pc.setRemoteDescription(p.sdp);
+      await flushIce();
+    } else if (p.t === "ice") {
+      if (call.pc && call.pc.remoteDescription) { try { await call.pc.addIceCandidate(p.c); } catch (e) {} } else call.pend.push(p.c);
+    } else if (p.t === "reject" || p.t === "busy") {
+      endCall(p.t === "busy" ? "busy" : "rejected", false);
+    } else if (p.t === "end") {
+      endCall("remote", false);
+    }
+  }
+  function endCall(reason, notify) {
+    var c = call;
+    if (!c) return;
+    call = null;
+    ended[c.id] = 1;
+    ringStop();
+    clearTimeout(c.to); clearTimeout(c.dc); clearInterval(c.inv); clearInterval(c.watch);
+    if (notify) sendSig(c.peer, { t: "end", id: c.id });
+    try { c.local && c.local.getTracks().forEach(function (t) { t.stop(); }); } catch (e) {}
+    try { c.pc && c.pc.close(); } catch (e) {}
+    var w = document.getElementById("rutaCall"); if (w) w.remove();
+    var secs = c.t0 ? (Date.now() - c.t0) / 1000 : 0;
+    if (c.dir === "out") {
+      var ico = c.kind === "video" ? "\uD83D\uDCF9" : "\uD83D\uDCDE", nm = c.kind === "video" ? "Video call" : "Voice call", txt;
+      if (secs > 0) txt = ico + " " + nm + " \u00B7 " + fmtT(secs);
+      else if (reason === "rejected" || reason === "busy") txt = ico + " " + nm + " declined";
+      else if (reason === "noanswer" || reason === "local") txt = ico + " Missed " + nm.toLowerCase();
+      else if (reason === "failed") txt = ico + " " + nm + " failed";
+      else txt = ico + " Missed " + nm.toLowerCase();
+      var s = session();
+      if (s) fetch(SB_URL + "/rest/v1/messages", { method: "POST", headers: Object.assign({ "Content-Type": "application/json", Prefer: "return=minimal" }, authHdr(s)), body: JSON.stringify({ sender: uidOf(s), recipient: c.peer, body: txt }) }).then(function () { setTimeout(function () { if (window.rutaReload) window.rutaReload(); }, 700); }).catch(function () {});
+    }
+    var msg = { busy: "User is busy", rejected: "Call declined", noanswer: "No answer", failed: "Call failed", remote: "Call ended" }[reason];
+    if (msg) toast(msg);
+    if (c.dir === "in" && reason === "missed") { /* mtumiaji ataona ujumbe wa "Missed call" kwenye chat */ }
+  }
+  function endClick() { if (call) { if (call.dir === "in" && call.state === "ringing") { sendSig(call.peer, { t: "reject", id: call.id }); endCall("local", false); } else endCall("local", true); } }
+
+  document.addEventListener("click", function (e) {
+    var el = e.target.closest && e.target.closest("[data-r]");
+    if (!el) return;
+    var a = el.getAttribute("data-r");
+    if (a === "emo") { toggleEmoji(); return; }
+    if (a === "emocat") { emoCat = +el.getAttribute("data-k"); drawEmoji(); return; }
+    if (a === "emoput") { putEmoji(el.getAttribute("data-e")); return; }
+    if (a === "mic") { startRec(); return; }
+    if (a === "reccancel") { finishRec(false); return; }
+    if (a === "recsend") { finishRec(true); return; }
+    if (a === "vnplay") { var v = el.closest(".vn"); if (v) vnToggle(v); return; }
+    if (a === "call") {
+      var id = peerId(), h = document.querySelector("#view .hdr b");
+      var im = document.querySelector("#view .hdr img.av");
+      if (id) startCall(id, el.getAttribute("data-k"), h ? h.textContent.trim() : "", im ? im.getAttribute("src") : "");
+      return;
+    }
+    if (a === "callno" || a === "callend") { endClick(); return; }
+    if (a === "callyes") { acceptCall(); return; }
+    if (a === "callmute") { if (call && call.local) { call.muted = !call.muted; call.local.getAudioTracks().forEach(function (t) { t.enabled = !call.muted; }); callUI(); } return; }
+    if (a === "callcam") { if (call && call.local) { call.camOff = !call.camOff; call.local.getVideoTracks().forEach(function (t) { t.enabled = !call.camOff; }); callUI(); } return; }
+  });
+  window.addEventListener("pagehide", function () { if (call) endCall("local", true); });
+
   /* ---------- 12. Picha ya profile kubwa (kila mtumiaji) ---------- */
   function decorateAvatar() {
     var im = document.querySelector("#view .pinfo img.av");
@@ -1524,7 +1977,7 @@ getSession()).data.session}catch(s){console.warn(s)}await t,a&&await be(a.user),
     return '<div style="display:flex;justify-content:' + (mine ? "flex-end" : "flex-start") + ';margin:6px 0"><div style="max-width:80%;padding:9px 13px;border-radius:16px;word-break:break-word;white-space:pre-wrap;' +
       (mine ? "background:var(--blue);color:#fff" : "background:var(--card);box-shadow:var(--shadow)") + '" data-who="' + (mine ? "me" : "them") + '" data-q="' + esc((body || "").replace(/\s+/g, " ").slice(0, 160)) + '">' +
       (q ? '<div style="font-size:12.5px;opacity:.85;border-left:3px solid ' + (mine ? "#ffffffaa" : "var(--blue)") + ';padding:2px 8px;margin-bottom:6px;white-space:pre-wrap">' + esc(q) + "</div>" : "") +
-      esc(body) + '<div style="font-size:11px;opacity:.7;margin-top:3px">' + ago(new Date(m.created_at).getTime()) + '<button type="button" data-r="thquote" style="margin-left:12px;font-size:11.5px;background:none;border:0;color:inherit;opacity:.8;padding:0 2px">\u21A9 Reply</button></div></div></div>';
+(m.media_type === "audio" && m.media_url ? '<audio controls preload="none" src="' + esc(m.media_url) + '" style="max-width:100%;height:36px"></audio>' : m.media_type === "image" && m.media_url ? '<img src="' + esc(m.media_url) + '" alt="" style="max-width:100%;border-radius:10px;display:block">' : esc(body)) + '<div style="font-size:11px;opacity:.7;margin-top:3px">'  + ago(new Date(m.created_at).getTime()) + '<button type="button" data-r="thquote" style="margin-left:12px;font-size:11.5px;background:none;border:0;color:inherit;opacity:.8;padding:0 2px">\u21A9 Reply</button></div></div></div>';
   }
   function drawThread(scroll) {
     var box = document.getElementById("th-msgs");

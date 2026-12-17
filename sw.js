@@ -22,7 +22,8 @@ self.addEventListener('push', e => {
       tag: d.tag || undefined,
       renotify: !!d.tag && !d.silent,
       silent: !!d.silent,
-      vibrate: d.silent ? undefined : [120, 60, 120],
+      vibrate: d.silent ? undefined : (d.type === 'call' ? [400, 200, 400, 200, 400, 200, 400] : [120, 60, 120]),
+      requireInteraction: d.type === 'call',
       data: { type: d.type || '', actor: d.actor || '', ref: d.ref || '', nid: d.nid || '' }
     })
   ];
