@@ -251,7 +251,7 @@ profile">${M(i.me,52)}<div class="m"><b>${p(i.me.name)}</b><small>@${p(i.me.user
 join("")}</div><b>${o("language")}</b><div class="seg" style="margin-top:8px" role="group" aria-label="Language"><button class="${e.lang==="en"?"on":""}" data-act="lang" data-id="en">English</button><button class="${e.lang==="sw"?"on":""}" data-act="lang" data-id="sw">Kiswahili</button></div></div>
 <div class="card">${t("lock",o("privacy"),"sub","privacy")}${t("bell",o("notifPrefs"),"sub","notifs")}${t("ban",o("blocked")+(i.blocked.length?" ("+i.blocked.length+")":""),"sub","blocked")}</div>
 <div class="card">${G?t("download","Install RUTA app","install","x"):""}${t("help",o("help"),"sub","help")}${t("file",o("terms"),"sub","terms")}${t("info","About RUTA","sub","about")}</div>
-<div class="card">${t("logout",o("logout"),"logout","")}<div class="row tap" data-act="delacc" style="color:var(--danger)">${l("trash",22)}<div class="m"><b>${o("deleteAcc")}</b></div></div></div><p style="text-align:center;color:var(--muted);font-size:12px;padding:8px 0 20px">RUTA beta v3.0 (build 17 Dec) \xB7 live<\
+<div class="card">${t("logout",o("logout"),"logout","")}<div class="row tap" data-act="delacc" style="color:var(--danger)">${l("trash",22)}<div class="m"><b>${o("deleteAcc")}</b></div></div></div><p style="text-align:center;color:var(--muted);font-size:12px;padding:8px 0 20px">RUTA beta v3.1 (build 17 Dec) \xB7 live<\
 /p></div>`},sub(e){return Be["sub_"+e]?Be["sub_"+e]():qe()},sub_privacy(){const e=i.settings;return A(o("privacy"))+`<div class="content"><div class="note" style="margin:12px">${l("shield",18)}<span>Post audience is enforced by the server (row-level security): "Only me" and "Friends" posts are never\
  delivered to other people.</span></div><div class="card"><div class="row"><div class="m"><b>Default post audience</b></div><select class="sel" data-chg="priv" data-id="defAudience" aria-label="Default audience">${[["public",o("public")],["friends",o("friendsAud")],["me",o("onlyMe")]].map(([t,a])=>`\
 <option value="${t}" ${e.defAudience===t?"selected":""}>${a}</option>`).join("")}</select></div><div class="row"><div class="m"><b>Show online status</b></div><label class="sw"><input type="checkbox" data-chg="online" ${e.showOnline?"checked":""} aria-label="Show online status"><i></i></label></div>\
@@ -1603,6 +1603,7 @@ getSession()).data.session}catch(s){console.warn(s)}await t,a&&await be(a.user),
     var controls = incoming ? btn("callno", "#e11d48", hang, lang() === "sw" ? "Kataa" : "Decline") + btn("callyes", "#16a34a", acc, lang() === "sw" ? "Pokea" : "Accept")
       : btn("callmute", call.muted ? "#ffffff55" : "#ffffff22", '<span style="font-size:26px">' + micI + "</span>", call.muted ? "Unmute" : "Mute") +
         (video ? btn("callcam", call.camOff ? "#ffffff55" : "#ffffff22", '<span style="font-size:26px">' + camI + "</span>", call.camOff ? "Camera on" : "Camera off") : "") +
+        (video ? btn("callflip", "#ffffff22", '<span style="font-size:26px">\uD83D\uDD04</span>', call.facing === "environment" ? (lang() === "sw" ? "Camera ya mbele" : "Front cam") : (lang() === "sw" ? "Camera ya nyuma" : "Back cam")) : "") +
         btn("callend", "#e11d48", hang, lang() === "sw" ? "Maliza" : "End");
     var status = call.state === "connected" ? '<span id="rutaCallT">' + fmtT((Date.now() - call.t0) / 1000) + "</span>" :
       call.dir === "out" ? (call.state === "connecting" ? "Connecting\u2026" : (lang() === "sw" ? "Inapiga\u2026" : "Calling\u2026")) :
@@ -1611,7 +1612,7 @@ getSession()).data.session}catch(s){console.warn(s)}await t,a&&await be(a.user),
     w.innerHTML = '<div style="position:absolute;inset:0;overflow:hidden"><video id="cRemote" autoplay playsinline style="width:100%;height:100%;object-fit:cover;' + (video && call.state === "connected" ? "" : "display:none") + '"></video></div>' +
       '<div style="position:relative;text-align:center;' + (video && call.state === "connected" ? "text-shadow:0 1px 6px #000a" : "") + '">' + (video && call.state === "connected" ? "" : '<div style="margin-bottom:18px">' + av + "</div>") +
       '<div style="font-size:24px;font-weight:700">' + esc(call.name || "") + '</div><div style="margin-top:6px;opacity:.85;font-size:16px">' + status + "</div></div>" +
-      (video && call.local ? '<video id="cLocal" autoplay playsinline muted style="position:absolute;right:14px;top:calc(14px + env(safe-area-inset-top,0px));width:96px;height:136px;object-fit:cover;border-radius:12px;background:#000;transform:scaleX(-1);z-index:2;' + (call.state === "ringing" ? "display:none" : "") + '"></video>' : "") +
+      (video && call.local ? '<video id="cLocal" autoplay playsinline muted style="position:absolute;right:14px;top:calc(14px + env(safe-area-inset-top,0px));width:96px;height:136px;object-fit:cover;border-radius:12px;background:#000;transform:' + (call.facing === "environment" ? "none" : "scaleX(-1)") + ';z-index:2;' + (call.state === "ringing" ? "display:none" : "") + '"></video>' : "") +
       '<div style="position:relative;display:flex;gap:28px;justify-content:center;align-items:flex-start">' + controls + "</div>";
     var rv = w.querySelector("#cRemote"), lv = w.querySelector("#cLocal");
     if (rv && call.remote) { rv.srcObject = call.remote; rv.play && rv.play().catch(function () {}); }
@@ -1743,6 +1744,39 @@ getSession()).data.session}catch(s){console.warn(s)}await t,a&&await be(a.user),
     if (msg) toast(msg);
     if (c.dir === "in" && reason === "missed") { /* mtumiaji ataona ujumbe wa "Missed call" kwenye chat */ }
   }
+  async function flipCam() {
+    if (!call || !call.local || call.kind !== "video" || call.flipping) return;
+    call.flipping = true;
+    var next = call.facing === "environment" ? "user" : "environment";
+    try {
+      var old = call.local.getVideoTracks()[0];
+      if (old) old.stop();
+      var ns = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: next }, width: { ideal: 640 }, height: { ideal: 480 } }, audio: false });
+      var nt = ns.getVideoTracks()[0];
+      nt.enabled = !call.camOff;
+      if (call.pc) {
+        var sd = call.pc.getSenders().filter(function (x) { return x.track && x.track.kind === "video" || (!x.track && false); })[0];
+        if (!sd) sd = call.pc.getSenders().filter(function (x) { return x.track === old; })[0];
+        if (sd) await sd.replaceTrack(nt);
+      }
+      if (old) call.local.removeTrack(old);
+      call.local.addTrack(nt);
+      call.facing = next;
+      callUI();
+    } catch (e) {
+      toast(lang() === "sw" ? "Camera hiyo haipatikani" : "That camera is not available");
+      try {
+        var back = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: call.facing || "user" } }, audio: false });
+        var bt = back.getVideoTracks()[0];
+        var old2 = call.local.getVideoTracks()[0];
+        if (call.pc) { var s2 = call.pc.getSenders().filter(function (x) { return x.track === null || (x.track && x.track.kind === "video"); })[0]; if (s2) await s2.replaceTrack(bt); }
+        if (old2) call.local.removeTrack(old2);
+        call.local.addTrack(bt);
+        callUI();
+      } catch (e2) {}
+    }
+    if (call) call.flipping = false;
+  }
   function endClick() { if (call) { if (call.dir === "in" && call.state === "ringing") { sendSig(call.peer, { t: "reject", id: call.id }); endCall("local", false); } else endCall("local", true); } }
 
   document.addEventListener("click", function (e) {
@@ -1765,6 +1799,7 @@ getSession()).data.session}catch(s){console.warn(s)}await t,a&&await be(a.user),
     if (a === "callno" || a === "callend") { endClick(); return; }
     if (a === "callyes") { acceptCall(); return; }
     if (a === "callmute") { if (call && call.local) { call.muted = !call.muted; call.local.getAudioTracks().forEach(function (t) { t.enabled = !call.muted; }); callUI(); } return; }
+    if (a === "callflip") { flipCam(); return; }
     if (a === "callcam") { if (call && call.local) { call.camOff = !call.camOff; call.local.getVideoTracks().forEach(function (t) { t.enabled = !call.camOff; }); callUI(); } return; }
   });
   window.addEventListener("pagehide", function () { if (call) endCall("local", true); });
